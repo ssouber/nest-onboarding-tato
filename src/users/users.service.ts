@@ -1,7 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { User } from './user.entity';
+import { User } from './entities/user.entity';
 import { Repository } from 'typeorm';
+import { CreateUserDto } from './dto/create-user.dto';
+import { UpdateUserDto } from './dto/update-user.dto';
 
 export type PublicUser = Omit<User, 'password'>;
 
@@ -14,6 +16,14 @@ export class UsersService {
 
   findAll(): Promise<User[]> {
     return this.usersRepository.find();
+  }
+
+  create(user: CreateUserDto): Promise<User> {
+    return this.usersRepository.save(user);
+  }
+
+  update(id: number, updateUserDto: UpdateUserDto): Promise<User> {
+    return this.usersRepository.save({ id, ...updateUserDto });
   }
 
   findOneById(id: number): Promise<User | null> {
