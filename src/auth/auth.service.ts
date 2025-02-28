@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { PublicUser, User, UsersService } from '../users/users.service';
+import { PublicUser, UsersService } from '../users/users.service';
 import { JwtService } from '@nestjs/jwt';
 import { JwtPayload } from './strategies/jwt/jwt.strategy';
 
@@ -14,7 +14,7 @@ export class AuthService {
     username: string,
     pass: string,
   ): Promise<PublicUser | null> {
-    const user = await this.usersService.findOne(username);
+    const user = await this.usersService.findOneByUsername(username);
     if (user && user.password === pass) {
       const { password, ...result } = user; // eslint-disable-line @typescript-eslint/no-unused-vars
       return result;
@@ -25,7 +25,7 @@ export class AuthService {
   login(user: PublicUser) {
     const payload = {
       username: user.username,
-      sub: user.userId,
+      sub: user.id,
     } satisfies JwtPayload;
     return {
       access_token: this.jwtService.sign(payload),

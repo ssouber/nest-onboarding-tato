@@ -1,5 +1,4 @@
 import { Request as ExpressRequest } from 'express';
-import { AppService } from 'src/app.service';
 import { PublicUser } from 'src/users/users.service';
 import { AuthService } from './auth.service';
 import { Controller, Get, Post, Request, UseGuards } from '@nestjs/common';
@@ -13,7 +12,7 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @UseGuards(LocalAuthGuard)
-  @Post('auth/login')
+  @Post('login')
   login(@Request() req: AuthenticatedRequest) {
     return this.authService.login(req.user);
   }
