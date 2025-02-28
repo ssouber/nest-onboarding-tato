@@ -5,10 +5,10 @@ FROM node:22
 WORKDIR /usr/src/app
 
 # Copy package.json and package-lock.json
-COPY package*.json ./
+# COPY package*.json ./
 
 # Install dependencies including development dependencies
-RUN npm install
+# RUN npm install
 
 # Use volumes to mount the application code
 VOLUME ["/usr/src/app"]
