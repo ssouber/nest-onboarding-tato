@@ -4,6 +4,8 @@ import { User } from './entities/user.entity';
 import { Repository } from 'typeorm';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import * as bcrypt from 'bcrypt';
+const SALT_ROUNDS = 10;
 
 export type PublicUser = Omit<User, 'password'>;
 
@@ -19,10 +21,17 @@ export class UsersService {
   }
 
   create(user: CreateUserDto): Promise<User> {
+    user.password = bcrypt.hashSync(user.password, SALT_ROUNDS);
     return this.usersRepository.save(user);
   }
 
   update(id: number, updateUserDto: UpdateUserDto): Promise<User> {
+    if ('password' in updateUserDto && updateUserDto.password) {
+      updateUserDto.password = bcrypt.hashSync(
+        updateUserDto.password,
+        SALT_ROUNDS,
+      );
+    }
     return this.usersRepository.save({ id, ...updateUserDto });
   }
 
