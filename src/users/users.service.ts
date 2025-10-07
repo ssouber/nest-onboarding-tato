@@ -1,49 +1,39 @@
 import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
 import { User } from './entities/user.entity';
-import { Repository } from 'typeorm';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
-import * as bcrypt from 'bcrypt';
-const SALT_ROUNDS = 10;
 
-export type PublicUser = Omit<User, 'password'>;
+export type PublicUser = Pick<User, 'id' | 'username'>;
 
 @Injectable()
 export class UsersService {
-  constructor(
-    @InjectRepository(User)
-    private usersRepository: Repository<User>,
-  ) {}
-
   findAll(): Promise<User[]> {
-    return this.usersRepository.find();
+    return User.find();
   }
 
-  create(user: CreateUserDto): Promise<User> {
-    user.password = bcrypt.hashSync(user.password, SALT_ROUNDS);
-    return this.usersRepository.save(user);
+  async create(createUserDto: CreateUserDto): Promise<User> {
+    return User.create({ ...createUserDto }).save();
   }
 
-  update(id: number, updateUserDto: UpdateUserDto): Promise<User> {
-    if ('password' in updateUserDto && updateUserDto.password) {
-      updateUserDto.password = bcrypt.hashSync(
-        updateUserDto.password,
-        SALT_ROUNDS,
-      );
-    }
-    return this.usersRepository.save({ id, ...updateUserDto });
+  async update(user: User, updateUserDto: UpdateUserDto): Promise<User> {
+    Object.assign(user, updateUserDto);
+
+    return user.save();
   }
 
-  findOneById(id: number): Promise<User | null> {
-    return this.usersRepository.findOneBy({ id });
+  async findOneById(id: number): Promise<User | null> {
+    const user = await User.findOneByOrFail({ id });
+
+    return user;
   }
 
   async findOneByUsername(username: string): Promise<User | null> {
-    return this.usersRepository.findOneBy({ username });
+    const user = await User.findOneByOrFail({ username });
+
+    return user;
   }
 
-  async remove(id: number): Promise<void> {
-    await this.usersRepository.delete(id);
+  async remove(user: User): Promise<void> {
+    await user.remove();
   }
 }
