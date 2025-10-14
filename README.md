@@ -35,14 +35,14 @@ $ pnpm install
 ## Compile and run the project
 
 ```bash
-# development
-$ pnpm run start
+$ docker compose up
+```
 
-# watch mode
-$ pnpm run start:dev
+## Run migrations
 
-# production mode
-$ pnpm run start:prod
+```bash
+# Run migrations
+$ docker compose exec app npm run migration:up
 ```
 
 ## Run tests

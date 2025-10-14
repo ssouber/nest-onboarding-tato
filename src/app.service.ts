@@ -2,7 +2,8 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class AppService {
-  getHello(): string {
-    return 'Hello World!';
+  healthCheck(): string {
+    // TODO: perform check of the DB connection or other services if needed
+    return 'OK';
   }
 }

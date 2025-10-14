@@ -5,11 +5,11 @@ import { PostgresConnectionOptions } from 'typeorm/driver/postgres/PostgresConne
 
 export const config = {
   type: 'postgres',
-  host: 'db',
-  port: 5432,
-  username: 'nestuser',
-  password: 'nestpassword',
-  database: 'nestdb',
+  host: process.env.DB_HOST || 'pgsql',
+  port: parseInt(process.env.DB_PORT || '5432'),
+  username: process.env.DB_USERNAME || 'nest',
+  password: process.env.DB_PASSWORD || 'password',
+  database: process.env.DB_DATABASE || 'nest-template',
   entities: [User],
   migrations: ['dist/migrations/*.js'],
   migrationsTableName: 'migrations_typeorm',

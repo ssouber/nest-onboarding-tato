@@ -1,6 +1,6 @@
 import { Param } from '@nestjs/common';
 import { BaseEntity } from 'typeorm';
-import { BindModelByIdPipe } from '../pipes/bind-model.pipe';
+import { BindModelPipe } from '../pipes/bind-model.pipe';
 
 type EntityClass<T extends BaseEntity> = typeof BaseEntity & (new () => T);
 
@@ -25,5 +25,5 @@ export const BindModel = (
   model: EntityClass<BaseEntity>,
   param: string = 'id',
 ) => {
-  return Param(param, new BindModelByIdPipe(model));
+  return Param(param, new BindModelPipe(model));
 };
