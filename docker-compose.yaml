@@ -24,6 +24,29 @@ services:
       - .env
     depends_on:
       - pgsql
+
+  cron-scheduler:
+    build:
+      context: .
+      dockerfile: ./apps/cron-scheduler/Dockerfile
+    working_dir: /usr/src/app
+    volumes:
+      - ./apps:/usr/src/app/apps
+      - ./common:/usr/src/app/common
+      - ./config:/usr/src/app/config
+      - ./migrations:/usr/src/app/migrations
+      - ./test:/usr/src/app/test
+      - ./tsconfig.build.json:/usr/src/app/tsconfig.build.json
+      - ./tsconfig.json:/usr/src/app/tsconfig.json
+      - ./package.json:/usr/src/app/package.json
+      - ./eslint.config.mjs:/usr/src/app/eslint.config.mjs
+      - ./nest-cli.json:/usr/src/app/nest-cli.json
+    networks:
+      - nest
+    env_file:
+      - .env
+    depends_on:
+      - pgsql
   
   pgsql:
     image: 'postgres:17.2'

@@ -13,8 +13,7 @@ COPY package.json pnpm-lock.yaml ./
 # Install dependencies including development dependencies
 RUN pnpm install
 
-# Use volumes to mount the application code
-# VOLUME ["/usr/src/app"]
+# Copy application source code
 COPY . .
 
 # Expose the port the app runs on

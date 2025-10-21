@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { config } from '@config/datasource.config';
+import { ScheduleModule } from '@nestjs/schedule';
+import { TestCronTask } from './tasks/test-cron.task';
 
 @Module({
-  imports: [TypeOrmModule.forRoot(config)],
-  providers: [],
+  imports: [ScheduleModule.forRoot()],
+  providers: [TestCronTask],
 })
 export class CronSchedulerModule {}
