@@ -42,7 +42,7 @@ $ docker compose up
 
 ```bash
 # Run migrations
-$ docker compose exec app npm run migration:up
+$ docker compose exec app pnpm run migration:up
 ```
 
 ## Run tests

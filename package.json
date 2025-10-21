@@ -7,12 +7,17 @@
   "license": "UNLICENSED",
   "scripts": {
     "build": "nest build",
-    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
-    "start": "nest start",
-    "start:dev": "nest start --watch",
-    "start:debug": "nest start --debug --watch",
-    "start:prod": "node dist/main",
-    "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
+    "build:api": "nest build api",
+    "build:queue-worker": "nest build queue-worker",
+    "build:cron-scheduler": "nest build cron-scheduler",
+    "format": "prettier --write \"apps/**/*.ts\" \"common/**/*.ts\" \"test/**/*.ts\"",
+    "start": "nest start api",
+    "start:dev": "nest start api --watch & nest start queue-worker --watch & nest start cron-scheduler --watch",
+    "start:debug": "nest start api --debug --watch",
+    "start:prod": "node dist/apps/api/src/main.js",
+    "start:queue-worker": "node dist/apps/queue-worker/src/main.js",
+    "start:cron-scheduler": "node dist/apps/cron-scheduler/src/main.js",
+    "lint": "eslint \"{apps,common,test}/**/*.ts\" --fix",
     "type-check": "tsc --noEmit",
     "test": "jest",
     "test:watch": "jest --watch",
@@ -20,9 +25,10 @@
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
     "typeorm": "typeorm-ts-node-commonjs",
-    "migration:up": "typeorm-ts-node-commonjs migration:run -d config/database/datasource.ts",
-    "migration:generate": "typeorm-ts-node-commonjs migration:generate -d src/modules/config/ormconfig.ts",
-    "migration:down": "typeorm-ts-node-commonjs migration:revert -d src/modules/config/ormconfig.ts",
+    "migration:up": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:run -d config/datasource.config.ts",
+    "migration:generate": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:generate -d config/datasource.config.ts",
+    "migration:create": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:create",
+    "migration:down": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:revert -d config/datasource.config.ts",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -93,16 +99,23 @@
       "json",
       "ts"
     ],
-    "rootDir": "src",
+    "rootDir": ".",
     "testRegex": ".*\\.spec\\.ts$",
     "transform": {
       "^.+\\.(t|j)s$": "ts-jest"
     },
     "collectCoverageFrom": [
-      "**/*.(t|j)s"
+      "apps/**/*.(t|j)s",
+      "common/**/*.(t|j)s"
     ],
-    "coverageDirectory": "../coverage",
-    "testEnvironment": "node"
+    "coverageDirectory": "./coverage",
+    "testEnvironment": "node",
+    "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/$1",
+      "^@api/(.*)$": "<rootDir>/apps/api/src/$1",
+      "^@common/(.*)$": "<rootDir>/common/$1",
+      "^@config/(.*)$": "<rootDir>/config/$1"
+    }
   },
   "pnpm": {
     "onlyBuiltDependencies": [
