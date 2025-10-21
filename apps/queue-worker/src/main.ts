@@ -1,10 +1,19 @@
 import { NestFactory } from '@nestjs/core';
 import { QueueWorkerModule } from './queue-worker.module';
+import { QueueWorkerService } from './queue-worker.service';
 
 async function bootstrap() {
-  await NestFactory.createApplicationContext(QueueWorkerModule);
+  const app = await NestFactory.createApplicationContext(QueueWorkerModule, {
+    logger: ['log', 'error', 'warn', 'debug', 'verbose'],
+  });
 
-  console.log('Queue Worker started');
+  app.enableShutdownHooks();
+
+  const queueWorkerService = app.get(QueueWorkerService);
+  await queueWorkerService.initializeQueueWorker();
 }
 
-void bootstrap();
+void bootstrap().catch((error) => {
+  console.error('Failed to start Queue Worker:', error);
+  process.exit(1);
+});
