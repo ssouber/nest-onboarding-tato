@@ -4,6 +4,8 @@ import {
   PrimaryGeneratedColumn,
   BaseEntity,
   BeforeInsert,
+  CreateDateColumn,
+  UpdateDateColumn,
 } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 
@@ -15,10 +17,19 @@ export class User extends BaseEntity {
   id: number;
 
   @Column()
-  username: string;
+  name: string;
+
+  @Column({ unique: true })
+  email: string;
 
   @Column()
   password: string;
+
+  @CreateDateColumn({ name: 'created_at' })
+  createdAt: Date;
+
+  @UpdateDateColumn({ name: 'updated_at' })
+  updatedAt: Date;
 
   @BeforeInsert()
   async hashPassword() {

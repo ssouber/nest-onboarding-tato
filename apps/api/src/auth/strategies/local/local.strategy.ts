@@ -8,15 +8,16 @@ import { User } from '@common/domains/users/domain/user.entity';
 export class LocalStrategy extends PassportStrategy(Strategy) {
   constructor(private validateUserAction: ValidateUserAction) {
     super({
-      usernameField: 'username',
+      usernameField: 'email',
     });
   }
 
-  async validate(username: string, password: string): Promise<User> {
-    const user = await this.validateUserAction.execute(username, password);
+  async validate(email: string, password: string): Promise<User> {
+    const user = await this.validateUserAction.execute(email, password);
     if (!user) {
       throw new UnauthorizedException();
     }
+
     return user;
   }
 }

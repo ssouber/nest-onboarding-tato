@@ -17,7 +17,8 @@ describe('CreateUserAction', () => {
 
     mockUser = new User() as jest.Mocked<User>;
     mockUser.id = 1;
-    mockUser.username = 'testuser';
+    mockUser.name = 'testuser';
+    mockUser.email = 'testuser@example.com';
     mockUser.password = 'testpassword123';
 
     jest.spyOn(User, 'create').mockReturnValue(mockUser);
@@ -33,7 +34,8 @@ describe('CreateUserAction', () => {
 
   it('should create a user', async () => {
     const createUserDto = {
-      username: 'testuser',
+      name: 'testuser',
+      email: 'testuser@example.com',
       password: 'testpassword123',
     };
 
@@ -46,7 +48,8 @@ describe('CreateUserAction', () => {
 
     expect(result).toMatchObject({
       id: 1,
-      username: 'testuser',
+      name: 'testuser',
+      email: 'testuser@example.com',
       password: 'testpassword123',
     });
   });

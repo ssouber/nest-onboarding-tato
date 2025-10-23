@@ -5,9 +5,9 @@ import { JwtService } from '@nestjs/jwt';
 export class LoginAction {
   constructor(private readonly jwtService: JwtService) {}
 
-  execute(payload: { username: string; sub: number }): {
-    access_token: string;
+  execute(payload: { name: string; email: string; sub: number }): {
+    accessToken: string;
   } {
-    return { access_token: this.jwtService.sign(payload) };
+    return { accessToken: this.jwtService.sign(payload) };
   }
 }

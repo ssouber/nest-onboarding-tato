@@ -1,6 +1,7 @@
 import { Controller, Post, Request, UseGuards } from '@nestjs/common';
 import { Request as ExpressRequest } from 'express';
 import { LoginAction } from '@common/domains/auth/actions/login.action';
+import { LoginResponseDto } from '@common/domains/auth/dto/response/login-response.dto';
 import { User } from '@common/domains/users/domain/user.entity';
 import { LocalAuthGuard } from '@api/auth/strategies/local/local-auth.guard';
 
@@ -12,10 +13,13 @@ export class LoginController {
 
   @UseGuards(LocalAuthGuard)
   @Post('login')
-  login(@Request() req: AuthenticatedRequest) {
-    return this.loginAction.execute({
-      username: req.user.username,
+  login(@Request() req: AuthenticatedRequest): LoginResponseDto {
+    const result = this.loginAction.execute({
+      name: req.user.name,
+      email: req.user.email,
       sub: req.user.id,
     });
+
+    return new LoginResponseDto(result.accessToken);
   }
 }
