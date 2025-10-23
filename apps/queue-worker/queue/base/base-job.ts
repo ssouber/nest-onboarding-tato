@@ -19,21 +19,14 @@ export abstract class BaseJob<T = any> implements IJob<T> {
   /**
    * @param data - The job payload
    */
-  async dispatch(data: T): Promise<void> {
-    await this.queueDriver.dispatch(this.queueName, this.jobName, data);
-  }
-
-  /**
-   * @param data - The job payload
-   */
-  static async dispatch<T = any>(data: T): Promise<void> {
+  static dispatch<T = any>(data: T): void {
     if (!this.queueDriver || !this.instance) {
       throw new Error(
         `Queue driver not initialized for ${this.name}. Ensure the job is registered as a provider.`,
       );
     }
 
-    await this.queueDriver.dispatch(
+    void this.queueDriver.dispatch(
       this.instance.queueName,
       this.instance.jobName,
       data,

@@ -6,11 +6,13 @@ import { config } from '@config/datasource.config';
 import { ConfigModule } from '@nestjs/config';
 import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
 import { UsersModule } from '@common/domains/users/users.module';
+import { JobsModule } from '@common/jobs/jobs.module';
 
 @Module({
   imports: [
     AuthModule,
     UsersModule,
+    JobsModule,
     TypeOrmModule.forRoot(config),
     ConfigModule.forRoot({
       isGlobal: true,
