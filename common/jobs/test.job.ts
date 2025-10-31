@@ -6,7 +6,6 @@ import { IQueueDriver } from '@/apps/queue-worker/queue/interfaces/queue-driver.
 
 export interface TestJobPayload {
   test: string;
-  [key: string]: any;
 }
 
 @Injectable()
