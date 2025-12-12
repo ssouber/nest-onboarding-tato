@@ -42,7 +42,7 @@ $ docker compose up
 
 ```bash
 # Run migrations
-$ docker compose exec app npm run migration:up
+$ docker compose exec app pnpm run migration:up
 ```
 
 ## Run tests
@@ -56,6 +56,13 @@ $ pnpm run test:e2e
 
 # test coverage
 $ pnpm run test:cov
+```
+
+## Run commands
+
+```bash
+# Run commands
+$ pnpm run command <name>
 ```
 
 ## Deployment

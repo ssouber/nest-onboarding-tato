@@ -3,5 +3,4 @@ Dockerfile
 node_modules
 **/node_modules
 npm-debug.log
-pnpm-lock.yaml
 dist

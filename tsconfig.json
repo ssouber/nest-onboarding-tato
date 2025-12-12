@@ -16,6 +16,20 @@
     "forceConsistentCasingInFileNames": true,
     "noImplicitAny": true,
     "strictBindCallApply": true,
-    "noFallthroughCasesInSwitch": true
-  }
+    "noFallthroughCasesInSwitch": true,
+    "paths": {
+      "@/*": ["./*"],
+      "@api/*": ["./apps/api/src/*"],
+      "@common/*": ["./common/*"],
+      "@config/*": ["./config/*"]
+    }
+  },
+  "include": [
+    "apps/**/*",
+    "common/**/*",
+    "config/**/*",
+    "migrations/**/*",
+    "test/**/*"
+  ],
+  "exclude": ["node_modules", "dist"]
 }
