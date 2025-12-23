@@ -32,6 +32,14 @@
 $ pnpm install
 ```
 
+## Environment setup
+
+Before running the project, copy the example environment file:
+
+```bash
+$ cp .env.example .env
+```
+
 ## Compile and run the project
 
 ```bash
