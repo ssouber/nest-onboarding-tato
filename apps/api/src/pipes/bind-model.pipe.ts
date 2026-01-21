@@ -1,9 +1,5 @@
-import {
-  BadRequestException,
-  Injectable,
-  NotFoundException,
-  PipeTransform,
-} from '@nestjs/common';
+import { ModelNotFoundException } from '@/common/exceptions/http/model-not-found.exception';
+import { BadRequestException, Injectable, PipeTransform } from '@nestjs/common';
 import { BaseEntity, FindOptionsWhere } from 'typeorm';
 
 type EntityClass<T extends BaseEntity> = typeof BaseEntity & (new () => T);
@@ -33,7 +29,7 @@ export class BindModelPipe implements PipeTransform {
     });
 
     if (!entity) {
-      throw new NotFoundException(`${this.model.name} not found`);
+      throw new ModelNotFoundException(`${this.model.name} not found`);
     }
 
     return entity;

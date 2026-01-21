@@ -6,10 +6,11 @@ import { appConfig } from '@/config/app.config';
 import { config } from '@config/datasource.config';
 import { validate } from '@config/env.validation';
 import { ConfigModule } from '@nestjs/config';
-import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
+import { SentryModule } from '@sentry/nestjs/setup';
 import { UsersModule } from '@common/domains/users/users.module';
 import { JobsModule } from '@common/jobs/jobs.module';
 import { LoggerMiddleware } from './middleware/logger.middleware';
+import { HttpExceptionFilter } from './filters/http-exception.filter';
 
 @Module({
   imports: [
@@ -28,7 +29,7 @@ import { LoggerMiddleware } from './middleware/logger.middleware';
   providers: [
     {
       provide: 'APP_FILTER',
-      useClass: SentryGlobalFilter,
+      useClass: HttpExceptionFilter,
     },
   ],
 })
