@@ -1,5 +1,7 @@
-export const appConfig = {
-  port: process.env.PORT || 3000,
+import { ConfigType, registerAs } from '@nestjs/config';
+
+export const appConfig = registerAs('app', () => ({
+  port: parseInt(process.env.PORT ?? '3000', 10),
   environment: process.env.NODE_ENV || 'development',
   apiPrefix: process.env.API_PREFIX || 'api',
   cors: {
@@ -12,4 +14,10 @@ export const appConfig = {
     version: process.env.SWAGGER_VERSION || '1.0',
     path: process.env.SWAGGER_PATH || 'api',
   },
-};
+  jwt: {
+    secret: process.env.JWT_SECRET_KEY!,
+    expiresIn: parseInt(process.env.JWT_EXPIRATION ?? '3600', 10),
+  },
+}));
+
+export type AppConfigType = ConfigType<typeof appConfig>;

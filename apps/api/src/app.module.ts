@@ -2,7 +2,9 @@ import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AuthModule } from './auth/auth.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { appConfig } from '@/config/app.config';
 import { config } from '@config/datasource.config';
+import { validate } from '@config/env.validation';
 import { ConfigModule } from '@nestjs/config';
 import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
 import { UsersModule } from '@common/domains/users/users.module';
@@ -17,6 +19,8 @@ import { LoggerMiddleware } from './middleware/logger.middleware';
     TypeOrmModule.forRoot(config),
     ConfigModule.forRoot({
       isGlobal: true,
+      validate,
+      load: [appConfig],
     }),
     SentryModule.forRoot(),
   ],

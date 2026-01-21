@@ -4,10 +4,15 @@ import { NestFactory, Reflector } from '@nestjs/core';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import { ClassSerializerInterceptor, ValidationPipe } from '@nestjs/common';
-import { appConfig } from '@api/config/app.config';
+import { ConfigService } from '@nestjs/config';
+import { AppConfigType } from '@config/app.config';
+import { TransformInterceptor } from './interceptors/transform.interceptor';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  const configService = app.get(ConfigService);
+  const appConfig = configService.getOrThrow<AppConfigType>('app');
+  const reflector = app.get(Reflector);
 
   app.setGlobalPrefix('api');
 
@@ -20,10 +25,18 @@ async function bootstrap() {
   );
 
   app.useGlobalInterceptors(
-    new ClassSerializerInterceptor(app.get(Reflector), {
+    new ClassSerializerInterceptor(reflector, {
       excludeExtraneousValues: true,
     }),
+    new TransformInterceptor(reflector),
   );
+
+  app.enableCors({
+    origin: appConfig.cors.origin,
+    credentials: appConfig.cors.credentials,
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    allowedHeaders: 'Content-Type, Accept, Authorization',
+  });
 
   const config = new DocumentBuilder()
     .setTitle(appConfig.swagger.title)

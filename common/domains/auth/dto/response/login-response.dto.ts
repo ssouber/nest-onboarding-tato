@@ -1,9 +1,10 @@
-import { plainToInstance } from 'class-transformer';
+import { Expose } from 'class-transformer';
 
 export class LoginResponseDto {
   constructor(accessToken: string) {
-    return plainToInstance(LoginResponseDto, { accessToken });
+    this.accessToken = accessToken;
   }
 
+  @Expose()
   accessToken: string;
 }
