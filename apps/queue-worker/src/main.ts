@@ -1,3 +1,5 @@
+import '@/config/sentry';
+
 import { NestFactory } from '@nestjs/core';
 import { QueueWorkerModule } from './queue-worker.module';
 import { QueueWorkerService } from './queue-worker.service';
@@ -13,7 +15,4 @@ async function bootstrap() {
   await queueWorkerService.initializeQueueWorker();
 }
 
-void bootstrap().catch((error) => {
-  console.error('Failed to start Queue Worker:', error);
-  process.exit(1);
-});
+void bootstrap();

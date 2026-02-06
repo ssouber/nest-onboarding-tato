@@ -1,3 +1,5 @@
+import '@/config/sentry';
+
 import { NestFactory } from '@nestjs/core';
 import { CronSchedulerModule } from './cron-scheduler.module';
 import { Logger } from '@nestjs/common';
