@@ -49,6 +49,9 @@ $ docker compose up
 ## Run migrations
 
 ```bash
+# Generate a new migration
+$ docker compose exec app pnpm run migration:generate -- migrations/<migration-name>
+
 # Run migrations
 $ docker compose exec app pnpm run migration:up
 ```
