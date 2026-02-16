@@ -26,11 +26,11 @@ export class User extends BaseEntity {
   @Column()
   password: string;
 
-  @CreateDateColumn({ name: 'created_at' })
-  createdAt: Date;
+  @CreateDateColumn()
+  created_at: Date;
 
-  @UpdateDateColumn({ name: 'updated_at' })
-  updatedAt: Date;
+  @UpdateDateColumn()
+  updated_at: Date;
 
   @DeleteDateColumn({ name: 'deleted_at' })
   deletedAt: Date | null;
