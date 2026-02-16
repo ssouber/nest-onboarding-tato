@@ -104,6 +104,10 @@ export class EnvironmentVariables {
   @IsNumber()
   @IsOptional()
   APP_RATE_LIMIT?: number;
+
+  @IsNumber()
+  @IsOptional()
+  BCRYPT_SALT_ROUNDS?: number;
 }
 
 export function validate(config: Record<string, unknown>) {

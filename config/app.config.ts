@@ -22,6 +22,9 @@ export const appConfig = registerAs('app', () => ({
     ttl: parseInt(process.env.APP_RATE_LIMIT_TTL ?? '60000', 10),
     limit: parseInt(process.env.APP_RATE_LIMIT ?? '130', 10),
   },
+  bcrypt: {
+    saltRounds: parseInt(process.env.BCRYPT_SALT_ROUNDS ?? '10', 10),
+  },
 }));
 
 export type AppConfigType = ConfigType<typeof appConfig>;
