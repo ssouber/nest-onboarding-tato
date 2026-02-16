@@ -1,26 +1,11 @@
-import {
-  IsEmail,
-  IsNotEmpty,
-  IsStrongPassword,
-  MinLength,
-} from 'class-validator';
-
 export class CreateUserDto {
-  @IsNotEmpty()
-  @MinLength(3)
-  name: string;
+  readonly name: string;
+  readonly email: string;
+  readonly password: string;
 
-  @IsNotEmpty()
-  @IsStrongPassword({
-    minLength: 8,
-    minLowercase: 1,
-    minUppercase: 1,
-    minNumbers: 1,
-    minSymbols: 1,
-  })
-  password: string;
-
-  @IsNotEmpty()
-  @IsEmail()
-  email: string;
+  constructor(data: { name: string; email: string; password: string }) {
+    this.name = data.name;
+    this.email = data.email;
+    this.password = data.password;
+  }
 }

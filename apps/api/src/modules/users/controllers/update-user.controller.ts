@@ -1,5 +1,5 @@
 import { Controller, Patch, Body } from '@nestjs/common';
-import { UpdateUserDto } from '@common/domains/users/dto/request/update-user.dto';
+import { UpdateUserRequest } from '@api/modules/users/requests/update-user.request';
 import { UserResponseDto } from '@common/domains/users/dto/response/user-response.dto';
 import { User } from '@common/domains/users/domain/user.entity';
 import { UpdateUserAction } from '@common/domains/users/actions/update-user.action';
@@ -12,11 +12,11 @@ export class UpdateUserController {
   @Patch(':id')
   async handle(
     @BindModel(User) user: User,
-    @Body() updateUserDto: UpdateUserDto,
+    @Body() request: UpdateUserRequest,
   ): Promise<UserResponseDto> {
     const updatedUser = await this.updateUserAction.execute(
       user,
-      updateUserDto,
+      request.toDto(),
     );
 
     return new UserResponseDto(updatedUser);

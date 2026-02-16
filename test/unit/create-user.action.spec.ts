@@ -1,6 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ConfigModule } from '@nestjs/config';
 import { CreateUserAction } from '@common/domains/users/actions/create-user.action';
+import { CreateUserDto } from '@common/domains/users/dto/request/create-user.dto';
 import { User } from '@common/domains/users/domain/user.entity';
 import { JobDispatcher } from '@/apps/queue-worker/queue/dispatcher/job-dispatcher.service';
 import { JobsModule } from '@/common/jobs/jobs.module';
@@ -38,11 +39,11 @@ describe('CreateUserAction', () => {
   });
 
   it('should create a user with hashed password', async () => {
-    const createUserDto = {
+    const createUserDto = new CreateUserDto({
       name: 'testuser',
       email: 'testuser@example.com',
       password: 'testpassword123',
-    };
+    });
 
     saveSpy = jest.spyOn(mockUser, 'save').mockResolvedValue(mockUser);
 
