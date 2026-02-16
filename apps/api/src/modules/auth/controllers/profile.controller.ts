@@ -7,10 +7,10 @@ import { JwtAuthGuard } from '@api/auth/strategies/jwt/jwt-auth.guard';
 type AuthenticatedRequest = ExpressRequest & { user: User };
 
 @Controller('auth')
-export class ProfileController {
+export class GetProfileController {
   @UseGuards(JwtAuthGuard)
   @Get('me')
-  getProfile(@Request() req: AuthenticatedRequest): UserResponseDto {
+  handle(@Request() req: AuthenticatedRequest): UserResponseDto {
     return new UserResponseDto(req.user);
   }
 }

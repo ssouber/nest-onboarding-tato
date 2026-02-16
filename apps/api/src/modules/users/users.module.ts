@@ -3,6 +3,7 @@ import { UsersModule as UsersDomainModule } from '@common/domains/users/users.mo
 import { CreateUserController } from './controllers/create-user.controller';
 import { GetUserByIdController } from './controllers/get-user-by-id.controller';
 import { UpdateUserController } from './controllers/update-user.controller';
+import { ListUserController } from './controllers/list-user.controller';
 
 @Module({
   imports: [UsersDomainModule],
@@ -12,6 +13,7 @@ import { UpdateUserController } from './controllers/update-user.controller';
     CreateUserController,
     GetUserByIdController,
     UpdateUserController,
+    ListUserController,
   ],
 })
 export class UsersModule {}

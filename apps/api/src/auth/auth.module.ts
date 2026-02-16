@@ -4,7 +4,7 @@ import { UsersModule } from '@api/modules/users/users.module';
 import { PassportModule } from '@nestjs/passport';
 import { JwtModule, JwtModuleOptions } from '@nestjs/jwt';
 import { LoginController } from '@api/modules/auth/controllers/login.controller';
-import { ProfileController } from '@api/modules/auth/controllers/profile.controller';
+import { GetProfileController } from '@api/modules/auth/controllers/profile.controller';
 import { AuthActionsModule } from '@common/domains/auth/auth.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AppConfigType } from '@/config/app.config';
@@ -31,6 +31,6 @@ import { JwtStrategy } from './strategies/jwt/jwt.strategy';
   ],
   providers: [LocalStrategy, JwtStrategy],
   exports: [],
-  controllers: [LoginController, ProfileController],
+  controllers: [LoginController, GetProfileController],
 })
 export class AuthModule {}

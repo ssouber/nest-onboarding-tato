@@ -6,7 +6,7 @@ import { BindModel } from '@api/decorators/bind-model.decorator';
 @Controller('users')
 export class GetUserByIdController {
   @Get(':id')
-  findOne(@BindModel(User) user: User): UserResponseDto {
+  handle(@BindModel(User) user: User): UserResponseDto {
     return new UserResponseDto(user);
   }
 }

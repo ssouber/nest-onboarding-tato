@@ -10,7 +10,7 @@ export class UpdateUserController {
   constructor(private readonly updateUserAction: UpdateUserAction) {}
 
   @Patch(':id')
-  async update(
+  async handle(
     @BindModel(User) user: User,
     @Body() updateUserDto: UpdateUserDto,
   ): Promise<UserResponseDto> {

@@ -13,7 +13,7 @@ export class LoginController {
 
   @UseGuards(LocalAuthGuard)
   @Post('login')
-  login(@Request() req: AuthenticatedRequest): LoginResponseDto {
+  handle(@Request() req: AuthenticatedRequest): LoginResponseDto {
     const result = this.loginAction.execute({
       name: req.user.name,
       email: req.user.email,

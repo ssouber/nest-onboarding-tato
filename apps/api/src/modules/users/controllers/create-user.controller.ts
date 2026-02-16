@@ -8,7 +8,7 @@ export class CreateUserController {
   constructor(private readonly createUserAction: CreateUserAction) {}
 
   @Post()
-  async create(@Body() createUserDto: CreateUserDto): Promise<UserResponseDto> {
+  async handle(@Body() createUserDto: CreateUserDto): Promise<UserResponseDto> {
     const user = await this.createUserAction.execute(createUserDto);
 
     return new UserResponseDto(user);
