@@ -1,11 +1,13 @@
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { AppController } from './app.controller';
 import { AuthModule } from './auth/auth.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { appConfig } from '@/config/app.config';
+import { AppConfigType, appConfig } from '@/config/app.config';
 import { config } from '@config/datasource.config';
 import { validate } from '@config/env.validation';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { SentryModule } from '@sentry/nestjs/setup';
 import { UsersModule } from '@common/domains/users/users.module';
 import { JobsModule } from '@common/jobs/jobs.module';
@@ -24,12 +26,31 @@ import { HttpExceptionFilter } from './filters/http-exception.filter';
       load: [appConfig],
     }),
     SentryModule.forRoot(),
+    ThrottlerModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => {
+        const appConfig = configService.getOrThrow<AppConfigType>('app');
+        return {
+          throttlers: [
+            {
+              ttl: appConfig.rateLimit.ttl,
+              limit: appConfig.rateLimit.limit,
+            },
+          ],
+        };
+      },
+    }),
   ],
   controllers: [AppController],
   providers: [
     {
       provide: 'APP_FILTER',
       useClass: HttpExceptionFilter,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: ThrottlerGuard,
     },
   ],
 })

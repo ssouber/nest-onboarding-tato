@@ -18,6 +18,10 @@ export const appConfig = registerAs('app', () => ({
     secret: process.env.JWT_SECRET_KEY!,
     expiresIn: parseInt(process.env.JWT_EXPIRATION ?? '3600', 10),
   },
+  rateLimit: {
+    ttl: parseInt(process.env.APP_RATE_LIMIT_TTL ?? '60000', 10),
+    limit: parseInt(process.env.APP_RATE_LIMIT ?? '130', 10),
+  },
 }));
 
 export type AppConfigType = ConfigType<typeof appConfig>;

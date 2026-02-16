@@ -96,6 +96,14 @@ export class EnvironmentVariables {
   @IsString()
   @IsNotEmpty()
   JWT_EXPIRATION?: string;
+
+  @IsNumber()
+  @IsOptional()
+  APP_RATE_LIMIT_TTL?: number;
+
+  @IsNumber()
+  @IsOptional()
+  APP_RATE_LIMIT?: number;
 }
 
 export function validate(config: Record<string, unknown>) {
