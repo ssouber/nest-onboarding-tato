@@ -9,6 +9,8 @@ import { AuthActionsModule } from '@common/domains/auth/auth.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AppConfigType } from '@/config/app.config';
 import { JwtStrategy } from './strategies/jwt/jwt.strategy';
+import { SwaggerStrategy } from './strategies/swagger/swagger.strategy';
+import { ENVIRONMENTS } from '@/config/env.validation';
 
 @Module({
   imports: [
@@ -29,7 +31,13 @@ import { JwtStrategy } from './strategies/jwt/jwt.strategy';
     AuthActionsModule,
     ConfigModule,
   ],
-  providers: [LocalStrategy, JwtStrategy],
+  providers: [
+    LocalStrategy,
+    JwtStrategy,
+    ...(process.env.NODE_ENV === ENVIRONMENTS.DEVELOPMENT
+      ? [SwaggerStrategy]
+      : []),
+  ],
   exports: [],
   controllers: [LoginController, GetProfileController],
 })

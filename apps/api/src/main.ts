@@ -11,6 +11,8 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { AppConfigType } from '@config/app.config';
 import { TransformInterceptor } from './interceptors/transform.interceptor';
+import * as passport from 'passport';
+import { ENVIRONMENTS } from '@/config/env.validation';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -43,15 +45,26 @@ async function bootstrap() {
     allowedHeaders: 'Content-Type, Accept, Authorization',
   });
 
-  const config = new DocumentBuilder()
-    .setTitle(appConfig.swagger.title)
-    .setDescription(appConfig.swagger.description)
-    .setVersion(appConfig.swagger.version)
-    .addTag('light-it')
-    .build();
+  const swaggerEnabledEnvs = [ENVIRONMENTS.LOCAL, ENVIRONMENTS.DEVELOPMENT];
 
-  const documentFactory = () => SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup(appConfig.swagger.path, app, documentFactory);
+  if (swaggerEnabledEnvs.some((env) => env === appConfig.environment)) {
+    if (appConfig.environment !== ENVIRONMENTS.LOCAL) {
+      app.use(
+        [`/${appConfig.swagger.path}`, `/${appConfig.swagger.path}-json`],
+        passport.authenticate('basic', { session: false }),
+      );
+    }
+
+    const config = new DocumentBuilder()
+      .setTitle(appConfig.swagger.title)
+      .setDescription(appConfig.swagger.description)
+      .setVersion(appConfig.swagger.version)
+      .addTag('light-it')
+      .build();
+
+    const documentFactory = () => SwaggerModule.createDocument(app, config);
+    SwaggerModule.setup(appConfig.swagger.path, app, documentFactory);
+  }
 
   await app.listen(appConfig.port);
 }

@@ -5,6 +5,7 @@ import {
   IsNumber,
   IsOptional,
   IsString,
+  ValidateIf,
   validateSync,
 } from 'class-validator';
 
@@ -18,8 +19,7 @@ export type Environment = (typeof ENVIRONMENTS)[keyof typeof ENVIRONMENTS];
 
 export class EnvironmentVariables {
   @IsIn(Object.values(ENVIRONMENTS))
-  @IsOptional()
-  NODE_ENV?: Environment;
+  NODE_ENV: Environment;
 
   @IsNumber()
   @IsOptional()
@@ -88,6 +88,20 @@ export class EnvironmentVariables {
   @IsString()
   @IsOptional()
   SWAGGER_PATH?: string;
+
+  @ValidateIf(
+    (o: EnvironmentVariables) => o.NODE_ENV === ENVIRONMENTS.DEVELOPMENT,
+  )
+  @IsString()
+  @IsNotEmpty()
+  SWAGGER_USERNAME?: string;
+
+  @ValidateIf(
+    (o: EnvironmentVariables) => o.NODE_ENV === ENVIRONMENTS.DEVELOPMENT,
+  )
+  @IsString()
+  @IsNotEmpty()
+  SWAGGER_PASSWORD?: string;
 
   @IsString()
   @IsNotEmpty()
