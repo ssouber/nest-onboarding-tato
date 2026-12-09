@@ -122,6 +122,25 @@ export class EnvironmentVariables {
   @IsNumber()
   @IsOptional()
   BCRYPT_SALT_ROUNDS?: number;
+
+  @IsString()
+  @IsNotEmpty()
+  RXNORM_BASE_URL: string;
+
+  @IsString()
+  @IsNotEmpty()
+  MAIL_HOST: string;
+
+  @IsNumber()
+  MAIL_PORT: number;
+
+  @IsString()
+  @IsNotEmpty()
+  MAIL_FROM_ADDRESS: string;
+
+  @IsString()
+  @IsNotEmpty()
+  MAIL_FROM_NAME: string;
 }
 
 export function validate(config: Record<string, unknown>) {
