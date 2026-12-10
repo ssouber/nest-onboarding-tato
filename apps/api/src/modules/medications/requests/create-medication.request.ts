@@ -9,17 +9,12 @@ import {
   Max,
   Min,
 } from 'class-validator';
-import { Transform, TransformFnParams } from 'class-transformer';
+import { Transform } from 'class-transformer';
+import { emptyToNull, trim } from '@api/transformers/string.transformers';
 import { IsAfterOrEqual } from '@api/validators/is-after-or-equal.validator';
 import { CreateMedicationDto } from '@common/domains/medications/dto/request/create-medication.dto';
 
 const DATE_FORMAT = /^\d{4}-\d{2}-\d{2}$/;
-
-const trim = ({ value }: TransformFnParams): unknown =>
-  typeof value === 'string' ? value.trim() : value;
-
-const emptyToNull = ({ value }: TransformFnParams): unknown =>
-  value === '' ? null : value;
 
 export class CreateMedicationRequest {
   @Transform(trim)

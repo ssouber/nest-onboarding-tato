@@ -54,6 +54,10 @@ export class EnvironmentVariables {
   DB_DATABASE: string;
 
   @IsString()
+  @IsNotEmpty()
+  RXNORM_BASE_URL: string;
+
+  @IsString()
   @IsOptional()
   QUEUE_DRIVER?: string;
 
