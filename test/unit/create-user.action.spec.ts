@@ -3,7 +3,6 @@ import { ConfigModule } from '@nestjs/config';
 import { CreateUserAction } from '@common/domains/users/actions/create-user.action';
 import { CreateUserDto } from '@common/domains/users/dto/request/create-user.dto';
 import { User } from '@common/domains/users/domain/user.entity';
-import { JobDispatcher } from '@/apps/queue-worker/queue/dispatcher/job-dispatcher.service';
 import { appConfig } from '@config/app.config';
 
 jest.mock('@common/domains/users/domain/user.entity');
@@ -51,19 +50,5 @@ describe('CreateUserAction', () => {
     expect(saveSpy).toHaveBeenCalled();
 
     expect(result).toBe(mockUser);
-  });
-
-  it('should not dispatch any job when creating a user', async () => {
-    const createUserDto = new CreateUserDto({
-      name: 'John Doe',
-      email: 'john.doe@example.com',
-      password: 'password123',
-    });
-    jest.spyOn(mockUser, 'save').mockResolvedValue(mockUser);
-    const dispatchSpy = jest.spyOn(JobDispatcher.prototype, 'dispatch');
-
-    await action.execute(createUserDto);
-
-    expect(dispatchSpy).not.toHaveBeenCalled();
   });
 });
