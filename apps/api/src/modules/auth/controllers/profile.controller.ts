@@ -1,10 +1,7 @@
 import { Controller, Get, Request, UseGuards } from '@nestjs/common';
-import { Request as ExpressRequest } from 'express';
-import { User } from '@common/domains/users/domain/user.entity';
 import { UserResponseDto } from '@common/domains/users/dto/response/user-response.dto';
 import { JwtAuthGuard } from '@api/auth/strategies/jwt/jwt-auth.guard';
-
-type AuthenticatedRequest = ExpressRequest & { user: User };
+import { AuthenticatedRequest } from '@api/auth/types/authenticated-request.types';
 
 @Controller('auth')
 export class GetProfileController {

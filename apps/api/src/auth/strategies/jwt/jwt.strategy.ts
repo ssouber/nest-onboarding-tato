@@ -3,20 +3,19 @@ import { PassportStrategy } from '@nestjs/passport';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { AppConfigType } from '@/config/app.config';
+import { GetUserAction } from '@common/domains/users/actions/get-user.action';
+import { User } from '@common/domains/users/domain/user.entity';
 
 export type JwtPayload = {
   sub: number;
-  username: string;
 };
-
-export class PublicUser {
-  id: number;
-  username: string;
-}
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor(configService: ConfigService) {
+  constructor(
+    configService: ConfigService,
+    private readonly getUserAction: GetUserAction,
+  ) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
@@ -24,7 +23,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  validate(payload: JwtPayload): PublicUser {
-    return { id: payload.sub, username: payload.username };
+  validate(payload: JwtPayload): Promise<User | null> {
+    return this.getUserAction.execute(payload.sub);
   }
 }
