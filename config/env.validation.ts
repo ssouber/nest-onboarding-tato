@@ -58,6 +58,21 @@ export class EnvironmentVariables {
   RXNORM_BASE_URL: string;
 
   @IsString()
+  @IsNotEmpty()
+  MAIL_HOST: string;
+
+  @IsNumber()
+  MAIL_PORT: number;
+
+  @IsString()
+  @IsNotEmpty()
+  MAIL_FROM_ADDRESS: string;
+
+  @IsString()
+  @IsNotEmpty()
+  MAIL_FROM_NAME: string;
+
+  @IsString()
   @IsOptional()
   QUEUE_DRIVER?: string;
 

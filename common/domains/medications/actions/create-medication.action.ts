@@ -3,9 +3,16 @@ import { Medication } from '@common/domains/medications/domain/medication.entity
 import { CreateMedicationDto } from '@common/domains/medications/dto/request/create-medication.dto';
 import { User } from '@common/domains/users/domain/user.entity';
 import { InvalidActionException } from '@common/exceptions/http/invalid-action.exception';
+import { JobDispatcher } from '@/apps/queue-worker/queue/dispatcher/job-dispatcher.service';
+import { MedicationReminderJob } from '@common/jobs/medication-reminder.job';
 
 @Injectable()
 export class CreateMedicationAction {
+  constructor(
+    private readonly jobDispatcher: JobDispatcher,
+    private readonly medicationReminderJob: MedicationReminderJob,
+  ) {}
+
   async execute(
     user: User,
     createMedicationDto: CreateMedicationDto,
@@ -29,6 +36,11 @@ export class CreateMedicationAction {
     medication.ends_on = createMedicationDto.ends_on;
 
     await medication.save();
+
+    this.jobDispatcher.dispatch(this.medicationReminderJob, {
+      medicationId: medication.id,
+      userId: user.id,
+    });
 
     return medication;
   }
