@@ -3,6 +3,7 @@ import { MedicationsModule as MedicationsDomainModule } from '@common/domains/me
 import { CreateMedicationController } from './controllers/create-medication.controller';
 import { GetMedicationController } from './controllers/get-medication.controller';
 import { DeleteMedicationController } from './controllers/delete-medication.controller';
+import { ListMedicationController } from './controllers/list-medication.controller';
 
 @Module({
   imports: [MedicationsDomainModule],
@@ -10,6 +11,7 @@ import { DeleteMedicationController } from './controllers/delete-medication.cont
     CreateMedicationController,
     GetMedicationController,
     DeleteMedicationController,
+    ListMedicationController,
   ],
 })
 export class MedicationsModule {}
