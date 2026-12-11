@@ -11,6 +11,8 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { SentryModule } from '@sentry/nestjs/setup';
 import { UsersModule } from '@common/domains/users/users.module';
 import { JobsModule } from '@common/jobs/jobs.module';
+import { MedicationsModule } from '@api/modules/medications/medications.module';
+import { DrugsModule } from '@api/modules/drugs/drugs.module';
 import { LoggerMiddleware } from './middleware/logger.middleware';
 import { HttpExceptionFilter } from './filters/http-exception.filter';
 
@@ -18,6 +20,8 @@ import { HttpExceptionFilter } from './filters/http-exception.filter';
   imports: [
     AuthModule,
     UsersModule,
+    MedicationsModule,
+    DrugsModule,
     JobsModule,
     TypeOrmModule.forRoot(config),
     ConfigModule.forRoot({
