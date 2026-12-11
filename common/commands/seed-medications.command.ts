@@ -3,12 +3,28 @@ import { Command, CommandRunner } from 'nest-commander';
 import * as bcrypt from 'bcrypt';
 import { appConfig, AppConfigType } from '@config/app.config';
 import { User } from '@common/domains/users/domain/user.entity';
+import { Role } from '@common/domains/users/domain/role.enum';
 import { Medication } from '@common/domains/medications/domain/medication.entity';
 
-const DEMO_PATIENT = {
+interface DemoUser {
+  name: string;
+  email: string;
+  password: string;
+  role: Role;
+}
+
+const DEMO_PATIENT: DemoUser = {
   name: 'Demo Patient',
   email: 'demo.patient@example.com',
   password: 'Password123!',
+  role: Role.Patient,
+};
+
+const DEMO_ADMIN: DemoUser = {
+  name: 'Demo Admin',
+  email: 'demo.admin@example.com',
+  password: 'Password123!',
+  role: Role.Admin,
 };
 
 interface DemoMedication {
@@ -134,7 +150,8 @@ export class SeedMedicationsCommand extends CommandRunner {
   }
 
   async run(): Promise<void> {
-    const patient = await this.findOrCreatePatient();
+    const patient = await this.findOrCreateUser(DEMO_PATIENT);
+    const admin = await this.findOrCreateUser(DEMO_ADMIN);
     let created = 0;
     let skipped = 0;
 
@@ -148,14 +165,15 @@ export class SeedMedicationsCommand extends CommandRunner {
       created++;
     }
 
+    console.log(`Demo admin ${admin.id} ready.`);
     console.log(
       `Demo patient ${patient.id} ready. Medications: ${created} created, ${skipped} already there.`,
     );
   }
 
-  private async findOrCreatePatient(): Promise<User> {
+  private async findOrCreateUser(demoUser: DemoUser): Promise<User> {
     const existing = await User.findOne({
-      where: { email: DEMO_PATIENT.email },
+      where: { email: demoUser.email },
       withDeleted: true,
     });
 
@@ -163,16 +181,17 @@ export class SeedMedicationsCommand extends CommandRunner {
       return existing;
     }
 
-    const patient = new User();
-    patient.name = DEMO_PATIENT.name;
-    patient.email = DEMO_PATIENT.email;
-    patient.password = await bcrypt.hash(
-      DEMO_PATIENT.password,
+    const user = new User();
+    user.name = demoUser.name;
+    user.email = demoUser.email;
+    user.role = demoUser.role;
+    user.password = await bcrypt.hash(
+      demoUser.password,
       this.config.bcrypt.saltRounds,
     );
-    await patient.save();
+    await user.save();
 
-    return patient;
+    return user;
   }
 
   private async shouldSkip(

@@ -4,13 +4,17 @@ import { ListMedicationAction } from '@common/domains/medications/actions/list-m
 import { MedicationResponseDto } from '@common/domains/medications/dto/response/medication-response.dto';
 import { PaginatedResult } from '@common/types/pagination.types';
 import { JwtAuthGuard } from '@api/auth/strategies/jwt/jwt-auth.guard';
+import { RolesGuard } from '@api/guards/roles.guard';
+import { Roles } from '@api/decorators/roles.decorator';
+import { Role } from '@common/domains/users/domain/role.enum';
 import { AuthenticatedRequest } from '@api/auth/types/authenticated-request.types';
 
 @Controller('me/medications')
 export class ListMedicationController {
   constructor(private readonly listMedicationAction: ListMedicationAction) {}
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.Patient)
   @Get()
   async handle(
     @Request() req: AuthenticatedRequest,
