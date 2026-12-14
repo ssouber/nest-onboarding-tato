@@ -1,5 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { HttpService } from '@nestjs/axios';
+import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { Logger } from '@nestjs/common';
 import { AxiosError, AxiosResponse } from 'axios';
 import { of, throwError } from 'rxjs';
@@ -13,6 +14,8 @@ import {
 
 const BASE_URL = 'https://rxnorm.test/REST';
 const REQUEST_URL = `${BASE_URL}/approximateTerm.json`;
+const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
+const IBUPROFEN = { rxcui: '5640', name: 'Ibuprofen' };
 
 const candidate = (rxcui: string, name?: string): RxNormCandidate => ({
   rxcui,
@@ -43,7 +46,9 @@ const captureError = async (
 describe('RxNormService', () => {
   let service: RxNormService;
   let httpService: { get: jest.Mock };
+  let cache: { get: jest.Mock; set: jest.Mock };
   let loggerErrorSpy: jest.SpyInstance;
+  let loggerWarnSpy: jest.SpyInstance;
 
   const respondWith = (data: RxNormApproximateTermResponse): void => {
     httpService.get.mockReturnValue(of({ data } as AxiosResponse));
@@ -55,12 +60,17 @@ describe('RxNormService', () => {
 
   beforeEach(async () => {
     httpService = { get: jest.fn() };
+    cache = {
+      get: jest.fn().mockResolvedValue(null),
+      set: jest.fn().mockResolvedValue(undefined),
+    };
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         RxNormService,
         { provide: HttpService, useValue: httpService },
         { provide: rxnormConfig.KEY, useValue: { baseUrl: BASE_URL } },
+        { provide: CACHE_MANAGER, useValue: cache },
       ],
     }).compile();
 
@@ -68,6 +78,9 @@ describe('RxNormService', () => {
 
     loggerErrorSpy = jest
       .spyOn(Logger.prototype, 'error')
+      .mockImplementation(() => undefined);
+    loggerWarnSpy = jest
+      .spyOn(Logger.prototype, 'warn')
       .mockImplementation(() => undefined);
   });
 
@@ -169,11 +182,12 @@ describe('RxNormService', () => {
       failWith(failure);
     });
 
-    it('should throw a 502 ExternalServiceException', async () => {
+    it('should throw a 502 ExternalServiceException without caching it', async () => {
       const error = await captureError(service.searchDrugs('ibuprofen'));
 
       expect(error).toBeInstanceOf(ExternalServiceException);
       expect(error.getStatus()).toBe(502);
+      expect(cache.set).not.toHaveBeenCalled();
     });
 
     it('should log the original error without exposing it or the URL', async () => {
@@ -193,5 +207,59 @@ describe('RxNormService', () => {
       expect(exposed).not.toContain('rxnorm.test');
       expect(exposed).not.toContain(failure.message);
     });
+  });
+
+  describe('caching', () => {
+    it.each([
+      ['a list of drugs', [IBUPROFEN]],
+      ['an empty list', []],
+    ])(
+      'should return %s from the cache without calling RxNorm',
+      async (_label: string, cached: unknown[]) => {
+        cache.get.mockResolvedValue(cached);
+
+        await expect(service.searchDrugs('ibuprofen')).resolves.toEqual(cached);
+        expect(httpService.get).not.toHaveBeenCalled();
+      },
+    );
+
+    it.each([['Ibuprofen '], ['ibuprofen']])(
+      'should store the RxNorm result for "%s" under the normalized key for six hours',
+      async (term: string) => {
+        respondWith(
+          withCandidates([
+            candidate('5640', 'Ibuprofen'),
+            candidate('5640', 'Ibuprofen 200 MG'),
+          ]),
+        );
+
+        await service.searchDrugs(term);
+
+        expect(cache.get).toHaveBeenCalledWith('rxnorm:search:ibuprofen');
+        expect(cache.set).toHaveBeenCalledWith(
+          'rxnorm:search:ibuprofen',
+          [IBUPROFEN],
+          SIX_HOURS_MS,
+        );
+      },
+    );
+
+    it.each([
+      ['read', 'get' as const],
+      ['write', 'set' as const],
+    ])(
+      'should still return the RxNorm result when the cache %s fails',
+      async (_label: string, method: 'get' | 'set') => {
+        cache[method].mockRejectedValue(new Error('cache unavailable'));
+        respondWith(withCandidates([candidate('5640', 'Ibuprofen')]));
+
+        await expect(service.searchDrugs('ibuprofen')).resolves.toEqual([
+          IBUPROFEN,
+        ]);
+        expect(loggerWarnSpy).toHaveBeenCalledWith(
+          expect.not.stringContaining('ibuprofen'),
+        );
+      },
+    );
   });
 });
