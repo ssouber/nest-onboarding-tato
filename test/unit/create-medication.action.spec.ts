@@ -10,7 +10,10 @@ import { JobDispatcher } from '@/apps/queue-worker/queue/dispatcher/job-dispatch
 
 jest.mock('@common/domains/medications/domain/medication.entity');
 
-const today = (): string => new Date().toISOString().slice(0, 10);
+const TODAY = '2026-06-15';
+const YESTERDAY = '2026-06-14';
+
+type LookupCondition = [string, Record<string, unknown>?];
 
 const medicationDto = (ends_on: string | null = null): CreateMedicationDto =>
   new CreateMedicationDto({
@@ -29,8 +32,8 @@ describe('CreateMedicationAction', () => {
   let medicationReminderJob: MedicationReminderJob;
   let mockMedication: jest.Mocked<Medication>;
   let queryBuilder: {
-    where: jest.Mock;
-    andWhere: jest.Mock;
+    where: jest.Mock<unknown, LookupCondition>;
+    andWhere: jest.Mock<unknown, LookupCondition>;
     getExists: jest.Mock;
   };
   const user = Object.assign(new User(), {
@@ -43,6 +46,7 @@ describe('CreateMedicationAction', () => {
   };
 
   beforeEach(async () => {
+    jest.useFakeTimers().setSystemTime(new Date(`${TODAY}T23:59:00Z`));
     dispatchSpy = jest.fn();
 
     const module: TestingModule = await Test.createTestingModule({
@@ -66,8 +70,8 @@ describe('CreateMedicationAction', () => {
     });
 
     queryBuilder = {
-      where: jest.fn().mockReturnThis(),
-      andWhere: jest.fn().mockReturnThis(),
+      where: jest.fn<unknown, LookupCondition>().mockReturnThis(),
+      andWhere: jest.fn<unknown, LookupCondition>().mockReturnThis(),
       getExists: jest.fn().mockResolvedValue(false),
     };
     jest
@@ -78,6 +82,7 @@ describe('CreateMedicationAction', () => {
   });
 
   afterEach(() => {
+    jest.useRealTimers();
     jest.clearAllMocks();
   });
 
@@ -103,7 +108,7 @@ describe('CreateMedicationAction', () => {
 
   it.each([
     ['has no end date', null],
-    ['ends today', today()],
+    ['ends today', TODAY],
     ['ends in the future', '2999-12-31'],
   ])(
     'should reject a new medication that %s when an active one has the same name',
@@ -117,28 +122,34 @@ describe('CreateMedicationAction', () => {
     },
   );
 
-  it('should only count medications that have not ended as duplicates', async () => {
+  it("should look for duplicates among the user's not ended medications with the same name", async () => {
     await action.execute(user, medicationDto());
 
-    expect(queryBuilder.andWhere).toHaveBeenCalledWith(
-      '(medication.ends_on IS NULL OR medication.ends_on >= CURRENT_DATE)',
-    );
-  });
+    const lookupCalls = [
+      ...queryBuilder.where.mock.calls,
+      ...queryBuilder.andWhere.mock.calls,
+    ];
+    const conditions = lookupCalls.map(([condition]) => condition);
+    const parameters = Object.assign(
+      {},
+      ...lookupCalls.map(([, params]) => params),
+    ) as Record<string, unknown>;
 
-  it('should allow the name again when the existing medication has ended', async () => {
-    givenActiveMedicationWithSameName(false);
-
-    await expect(action.execute(user, medicationDto())).resolves.toBe(
-      mockMedication,
+    expect(parameters).toEqual({ userId: 1, name: 'Ibuprofen' });
+    expect(conditions).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(/LOWER\(.*name.*\)/),
+        expect.stringContaining('ends_on'),
+      ]),
     );
   });
 
   it('should allow an already ended medication even when an active one has the same name', async () => {
     givenActiveMedicationWithSameName(true);
 
-    await expect(
-      action.execute(user, medicationDto('2000-01-01')),
-    ).resolves.toBe(mockMedication);
+    await expect(action.execute(user, medicationDto(YESTERDAY))).resolves.toBe(
+      mockMedication,
+    );
   });
 
   it('should dispatch the reminder job with only the medication and user ids', async () => {

@@ -43,6 +43,7 @@ const captureError = async (
 describe('RxNormService', () => {
   let service: RxNormService;
   let httpService: { get: jest.Mock };
+  let loggerErrorSpy: jest.SpyInstance;
 
   const respondWith = (data: RxNormApproximateTermResponse): void => {
     httpService.get.mockReturnValue(of({ data } as AxiosResponse));
@@ -65,7 +66,9 @@ describe('RxNormService', () => {
 
     service = module.get<RxNormService>(RxNormService);
 
-    jest.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined);
+    loggerErrorSpy = jest
+      .spyOn(Logger.prototype, 'error')
+      .mockImplementation(() => undefined);
   });
 
   afterEach(() => {
@@ -133,15 +136,15 @@ describe('RxNormService', () => {
     },
   );
 
-  it('should request RxNorm with a timeout', async () => {
+  it('should request RxNorm with the search term, the entry cap and a timeout', async () => {
     respondWith(withCandidates([]));
 
-    await service.searchDrugs('ibuprofen');
+    await service.searchDrugs('Ibuprofen 200 mg');
 
-    expect(httpService.get).toHaveBeenCalledWith(
-      REQUEST_URL,
-      expect.objectContaining({ timeout: expect.any(Number) as number }),
-    );
+    expect(httpService.get).toHaveBeenCalledWith(REQUEST_URL, {
+      params: { term: 'Ibuprofen 200 mg', maxEntries: 20 },
+      timeout: expect.any(Number) as number,
+    });
   });
 
   describe.each([
@@ -173,8 +176,12 @@ describe('RxNormService', () => {
       expect(error.getStatus()).toBe(502);
     });
 
-    it('should not expose the original error or URL', async () => {
+    it('should log the original error without exposing it or the URL', async () => {
       const error = await captureError(service.searchDrugs('ibuprofen'));
+
+      expect(loggerErrorSpy).toHaveBeenCalledWith(
+        expect.stringContaining(failure.message),
+      );
 
       const exposed = JSON.stringify({
         message: error.message,

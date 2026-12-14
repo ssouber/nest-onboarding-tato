@@ -8,6 +8,7 @@ jest.mock('@common/domains/users/domain/user.entity');
 describe('SendMedicationReminderEmailAction', () => {
   let action: SendMedicationReminderEmailAction;
   let mailService: { send: jest.Mock<Promise<void>, [Mail]> };
+  let findUserSpy: jest.SpyInstance;
 
   const sentMail = (): Mail => mailService.send.mock.calls[0][0];
 
@@ -27,7 +28,7 @@ describe('SendMedicationReminderEmailAction', () => {
       SendMedicationReminderEmailAction,
     );
 
-    jest
+    findUserSpy = jest
       .spyOn(User, 'findOneByOrFail')
       .mockResolvedValue(
         Object.assign(new User(), { id: 1, email: 'patient@example.com' }),
@@ -45,15 +46,25 @@ describe('SendMedicationReminderEmailAction', () => {
   it("should send exactly one email to the user's address", async () => {
     await action.execute(1);
 
+    expect(findUserSpy).toHaveBeenCalledWith({ id: 1 });
     expect(mailService.send).toHaveBeenCalledTimes(1);
     expect(sentMail().to).toBe('patient@example.com');
   });
 
-  it('should not include the medication name in the subject or body', async () => {
+  it('should send the generic reminder message', async () => {
     await action.execute(1);
 
-    const { subject, text } = sentMail();
+    expect(sentMail()).toMatchObject({
+      subject: 'Medication reminder',
+      text: 'A new medication reminder was set up in your account. Open the app to see it.',
+    });
+  });
 
-    expect(`${subject} ${text}`).not.toMatch(/ibuprofen/i);
+  it('should propagate the error and send no email when the user lookup fails', async () => {
+    const lookupError = new Error('User not found');
+    findUserSpy.mockRejectedValue(lookupError);
+
+    await expect(action.execute(1)).rejects.toBe(lookupError);
+    expect(mailService.send).not.toHaveBeenCalled();
   });
 });

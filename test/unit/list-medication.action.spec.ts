@@ -31,25 +31,50 @@ describe('ListMedicationAction', () => {
     expect(action).toBeDefined();
   });
 
-  it("should fetch only the user's medications for the requested page", async () => {
-    await action.execute(user, new ListMedicationDto({ page: 3, perPage: 10 }));
+  it.each([
+    ['the first page', 1, 0],
+    ['a later page', 3, 20],
+  ])(
+    "should fetch only the user's medications ordered by id for %s",
+    async (_label: string, page: number, skip: number) => {
+      await action.execute(user, new ListMedicationDto({ page, perPage: 10 }));
 
-    expect(findAndCountSpy).toHaveBeenCalledWith(
-      expect.objectContaining({
+      expect(findAndCountSpy).toHaveBeenCalledWith({
         where: { user_id: 1 },
-        skip: 20,
+        order: { id: 'ASC' },
+        skip,
         take: 10,
-      }),
+      });
+    },
+  );
+
+  it('should return the fetched medications as data', async () => {
+    const medications = [
+      Object.assign(new Medication(), { id: 1, name: 'Ibuprofen' }),
+      Object.assign(new Medication(), { id: 2, name: 'Acetaminophen' }),
+    ];
+    findAndCountSpy.mockResolvedValue([medications, 2]);
+
+    const result = await action.execute(
+      user,
+      new ListMedicationDto({ page: 1, perPage: 10 }),
     );
+
+    expect(result.data).toBe(medications);
   });
 
   it.each([
-    [0, 10, 1],
-    [20, 10, 2],
-    [25, 10, 3],
+    ['no medications', 0, 10, 1],
+    ['an exact multiple of the page size', 20, 10, 2],
+    ['a partial last page', 25, 10, 3],
   ])(
-    'should report %i total with %i per page as %i last page',
-    async (total: number, perPage: number, lastPage: number) => {
+    'should compute the last page when there are %s',
+    async (
+      _label: string,
+      total: number,
+      perPage: number,
+      lastPage: number,
+    ) => {
       findAndCountSpy.mockResolvedValue([[], total]);
 
       const result = await action.execute(
