@@ -1,6 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ShowUserAction } from '@common/domains/users/actions/show-user.action';
 import { User } from '@common/domains/users/domain/user.entity';
+import { Role } from '@common/domains/users/domain/role.enum';
 import { ModelNotFoundException } from '@common/exceptions/http/model-not-found.exception';
 
 jest.mock('@common/domains/users/domain/user.entity');
@@ -20,6 +21,7 @@ describe('ShowUserAction', () => {
       id: 1,
       name: 'John Doe',
       email: 'john.doe@example.com',
+      role: Role.Patient,
     });
   });
 
@@ -39,5 +41,13 @@ describe('ShowUserAction', () => {
     expect(() => action.execute(authenticatedUser, otherUser)).toThrow(
       ModelNotFoundException,
     );
+  });
+
+  it('should return another user when the authenticated user is an admin', () => {
+    const admin = Object.assign(new User(), { id: 3, role: Role.Admin });
+
+    const result = action.execute(admin, authenticatedUser);
+
+    expect(result).toBe(authenticatedUser);
   });
 });

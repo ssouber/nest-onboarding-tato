@@ -1,6 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ListUserAction } from '@/common/domains/users/actions/list-user.action';
 import { User } from '@common/domains/users/domain/user.entity';
+import { Role } from '@common/domains/users/domain/role.enum';
 
 jest.mock('@common/domains/users/domain/user.entity');
 
@@ -19,6 +20,7 @@ describe('ListUserAction', () => {
       id: 1,
       name: 'John Doe',
       email: 'john.doe@example.com',
+      role: Role.Patient,
     });
   });
 
@@ -79,5 +81,14 @@ describe('ListUserAction', () => {
     expect(findSpy).toHaveBeenCalledWith({
       where: { id: authenticatedUser.id },
     });
+  });
+
+  it('should query every user when the authenticated user is an admin', async () => {
+    const admin = Object.assign(new User(), { id: 2, role: Role.Admin });
+    const findSpy = jest.spyOn(User, 'find').mockResolvedValue([admin]);
+
+    await action.execute(admin);
+
+    expect(findSpy).toHaveBeenCalledWith();
   });
 });

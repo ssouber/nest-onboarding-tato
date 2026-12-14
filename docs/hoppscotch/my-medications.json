@@ -1,0 +1,1063 @@
+{
+  "v": 2,
+  "name": "My Medications",
+  "folders": [
+    {
+      "v": 2,
+      "name": "1. Setup (run first)",
+      "folders": [],
+      "requests": [
+        {
+          "v": "6",
+          "name": "Sign up John",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/users",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 201 or 409\", () => {\n  pw.expect([201, 409].includes(pw.response.status)).toBe(true);\n});",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"name\": \"John Doe\",\n  \"email\": \"<<johnEmail>>\",\n  \"password\": \"<<password>>\"\n}"
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Sign up Jane",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/users",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 201 or 409\", () => {\n  pw.expect([201, 409].includes(pw.response.status)).toBe(true);\n});",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"<<janeEmail>>\",\n  \"password\": \"<<password>>\"\n}"
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Log in as John",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/auth/login",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\npw.env.set(\"johnToken\", String(pw.response.body?.data?.accessToken ?? \"\"));",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"email\": \"<<johnEmail>>\",\n  \"password\": \"<<password>>\"\n}"
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Log in as Jane",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/auth/login",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\npw.env.set(\"janeToken\", String(pw.response.body?.data?.accessToken ?? \"\"));",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"email\": \"<<janeEmail>>\",\n  \"password\": \"<<password>>\"\n}"
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Log in as the demo patient",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/auth/login",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\npw.env.set(\"demoPatientToken\", String(pw.response.body?.data?.accessToken ?? \"\"));",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"email\": \"<<demoPatientEmail>>\",\n  \"password\": \"<<password>>\"\n}"
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Log in as the demo admin",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/auth/login",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\npw.env.set(\"demoAdminToken\", String(pw.response.body?.data?.accessToken ?? \"\"));",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"email\": \"<<demoAdminEmail>>\",\n  \"password\": \"<<password>>\"\n}"
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Get John's id",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/auth/me",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => {\n  pw.expect(pw.response.status).toBe(200);\n});\npw.env.set(\"johnId\", String(pw.response.body?.data?.id ?? \"\"));",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": []
+    },
+    {
+      "v": 2,
+      "name": "2. Create a medication",
+      "folders": [],
+      "requests": [
+        {
+          "v": "6",
+          "name": "Create without a token (401)",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/medications",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 401\", () => {\n  pw.expect(pw.response.status).toBe(401);\n});",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"name\": \"Ibuprofen\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\"\n}"
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Active medication (201)",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/medications",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "pw.env.set(\"runId\", String(Date.now()));",
+          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\npw.test(\"data.ends_on is null\", () => {\n  pw.expect(pw.response.body.data.ends_on).toBe(null);\n});\npw.test(\"data hides user_id\", () => {\n  pw.expect(Object.keys(pw.response.body.data).includes(\"user_id\")).toBe(false);\n});\npw.test(\"data hides deleted_at\", () => {\n  pw.expect(Object.keys(pw.response.body.data).includes(\"deleted_at\")).toBe(false);\n});\npw.env.set(\"medName\", String(pw.response.body?.data?.name ?? \"\"));\npw.env.set(\"medNameUpper\", String(pw.response.body?.data?.name?.toUpperCase() ?? \"\"));",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"name\": \"Ibuprofen <<runId>>\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\",\n  \"rxcui\": \"5640\"\n}"
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Same name in uppercase (422)",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/medications",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 422\", () => {\n  pw.expect(pw.response.status).toBe(422);\n});\npw.test(\"errorCode is \\\"invalid_action\\\"\", () => {\n  pw.expect(pw.response.body.errorCode).toBe(\"invalid_action\");\n});",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"name\": \"<<medNameUpper>>\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\"\n}"
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Same name with extra spaces (422)",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/medications",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 422\", () => {\n  pw.expect(pw.response.status).toBe(422);\n});\npw.test(\"errorCode is \\\"invalid_action\\\"\", () => {\n  pw.expect(pw.response.body.errorCode).toBe(\"invalid_action\");\n});",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"name\": \"  <<medName>> \",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\"\n}"
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Trims text and turns an empty rxcui into null (201)",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/medications",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "pw.env.set(\"runId\", String(Date.now()));",
+          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\npw.test(\"data.dosage is \\\"500 mg\\\"\", () => {\n  pw.expect(pw.response.body.data.dosage).toBe(\"500 mg\");\n});\npw.test(\"data.rxcui is null\", () => {\n  pw.expect(pw.response.body.data.rxcui).toBe(null);\n});",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"name\": \" Paracetamol <<runId>> \",\n  \"dosage\": \" 500 mg \",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\",\n  \"rxcui\": \"\"\n}"
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Ended medication with the same name (201)",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/medications",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\npw.test(\"data.ends_on is \\\"2026-01-15\\\"\", () => {\n  pw.expect(pw.response.body.data.ends_on).toBe(\"2026-01-15\");\n});",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"name\": \"<<medName>>\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-01-01\",\n  \"ends_on\": \"2026-01-15\"\n}"
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "ends_on before starts_on (422)",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/medications",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 422\", () => {\n  pw.expect(pw.response.status).toBe(422);\n});\npw.test(\"Body mentions \\\"ends_on must be on or after starts_on\\\"\", () => {\n  pw.expect(JSON.stringify(pw.response.body)).toInclude(\"ends_on must be on or after starts_on\");\n});",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"name\": \"Amoxicillin\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\",\n  \"ends_on\": \"2026-12-01\"\n}"
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Invalid fields and an unknown one (422)",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/medications",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 422\", () => {\n  pw.expect(pw.response.status).toBe(422);\n});\npw.test(\"errorCode is \\\"validation_failed\\\"\", () => {\n  pw.expect(pw.response.body.errorCode).toBe(\"validation_failed\");\n});",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"name\": \"A\",\n  \"dosage\": \"\",\n  \"frequency_hours\": 30,\n  \"starts_on\": \"2026-02-30\",\n  \"extra\": 1\n}"
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Date with a time (422)",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/medications",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 422\", () => {\n  pw.expect(pw.response.status).toBe(422);\n});\npw.test(\"Body mentions \\\"starts_on must use the YYYY-MM-DD format\\\"\", () => {\n  pw.expect(JSON.stringify(pw.response.body)).toInclude(\"starts_on must use the YYYY-MM-DD format\");\n});",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"name\": \"Amoxicillin\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10T10:00:00Z\"\n}"
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Demo patient: the seeded active Metformin blocks a duplicate (422)",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/medications",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<demoPatientToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 422\", () => {\n  pw.expect(pw.response.status).toBe(422);\n});\npw.test(\"errorCode is \\\"invalid_action\\\"\", () => {\n  pw.expect(pw.response.body.errorCode).toBe(\"invalid_action\");\n});",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"name\": \"metformin\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\"\n}"
+          },
+          "requestVariables": []
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": []
+    },
+    {
+      "v": 2,
+      "name": "3. Search drugs (RxNorm)",
+      "folders": [],
+      "requests": [
+        {
+          "v": "6",
+          "name": "Search without a token (401)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/drugs/search?name=ibuprofen",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 401\", () => {\n  pw.expect(pw.response.status).toBe(401);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Ibuprofen (200, up to 5 results)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/drugs/search?name=ibuprofen",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => {\n  pw.expect(pw.response.status).toBe(200);\n});\npw.test(\"At most 5 results\", () => {\n  pw.expect(pw.response.body.data.length <= 5).toBe(true);\n});\npw.test(\"Ibuprofen (rxcui 5640) is in the results\", () => {\n  pw.expect(pw.response.body.data.some((d) => d.rxcui === \"5640\" && d.name === \"Ibuprofen\")).toBe(true);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "A typo still finds it (amoxicilin)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/drugs/search?name=amoxicilin",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => {\n  pw.expect(pw.response.status).toBe(200);\n});\npw.test(\"Amoxicillin is in the results\", () => {\n  pw.expect(pw.response.body.data.some((d) => d.name === \"Amoxicillin\")).toBe(true);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "No matches (empty list)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/drugs/search?name=zzzqqq",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => {\n  pw.expect(pw.response.status).toBe(200);\n});\npw.test(\"data has 0 items\", () => {\n  pw.expect(pw.response.body.data).toHaveLength(0);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Too short (422)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/drugs/search?name=ib",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 422\", () => {\n  pw.expect(pw.response.status).toBe(422);\n});\npw.test(\"errorCode is \\\"validation_failed\\\"\", () => {\n  pw.expect(pw.response.body.errorCode).toBe(\"validation_failed\");\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Missing name (422)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/drugs/search",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 422\", () => {\n  pw.expect(pw.response.status).toBe(422);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": []
+    },
+    {
+      "v": 2,
+      "name": "4. Reminder email (Mailpit, needs the queue-worker)",
+      "folders": [],
+      "requests": [
+        {
+          "v": "6",
+          "name": "Create a medication (queues the email)",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/medications",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "pw.env.set(\"runId\", String(Date.now()));\npw.env.set(\"reminderCreatedAt\", new Date().toISOString());",
+          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\npw.env.set(\"reminderMedName\", String(pw.response.body?.data?.name ?? \"\"));",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"name\": \"Reminder test <<runId>>\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\"\n}"
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Newest email in Mailpit is the reminder (wait a few seconds)",
+          "method": "GET",
+          "endpoint": "<<mailpitUrl>>/api/v1/messages?limit=1",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "preRequestScript": "",
+          "testScript": "const message = (pw.response.body.messages || [])[0] || {};\npw.test(\"Status is 200\", () => {\n  pw.expect(pw.response.status).toBe(200);\n});\npw.test(\"Arrived after the create\", () => {\n  pw.expect(new Date(message.Created).getTime() >= new Date(pw.env.get(\"reminderCreatedAt\")).getTime() - 2000).toBe(true);\n});\npw.test(\"Sent to John\", () => {\n  pw.expect(message.To?.[0]?.Address).toBe(pw.env.get(\"johnEmail\"));\n});\npw.test(\"Subject is Medication reminder\", () => {\n  pw.expect(message.Subject).toBe(\"Medication reminder\");\n});\npw.test(\"Does not name the medication\", () => {\n  pw.expect(String(message.Snippet).includes(pw.env.get(\"reminderMedName\"))).toBe(false);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": []
+    },
+    {
+      "v": 2,
+      "name": "5. Show and delete",
+      "folders": [],
+      "requests": [
+        {
+          "v": "6",
+          "name": "Create a medication to show and delete",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/medications",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "pw.env.set(\"runId\", String(Date.now()));",
+          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\npw.env.set(\"showMedId\", String(pw.response.body?.data?.id ?? \"\"));",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"name\": \"Show test <<runId>>\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\"\n}"
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "John shows his medication (200)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/medications/<<showMedId>>",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => {\n  pw.expect(pw.response.status).toBe(200);\n});\npw.test(\"data.id is the saved showMedId\", () => {\n  pw.expect(String(pw.response.body.data.id)).toBe(pw.env.get(\"showMedId\"));\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Jane shows John's medication (404)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/medications/<<showMedId>>",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<janeToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 404\", () => {\n  pw.expect(pw.response.status).toBe(404);\n});\npw.test(\"errorCode is \\\"entity_not_found\\\"\", () => {\n  pw.expect(pw.response.body.errorCode).toBe(\"entity_not_found\");\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Jane deletes John's medication (404)",
+          "method": "DELETE",
+          "endpoint": "<<baseUrl>>/medications/<<showMedId>>",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<janeToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 404\", () => {\n  pw.expect(pw.response.status).toBe(404);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Show without a token (401)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/medications/<<showMedId>>",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 401\", () => {\n  pw.expect(pw.response.status).toBe(401);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "John deletes his medication (200)",
+          "method": "DELETE",
+          "endpoint": "<<baseUrl>>/medications/<<showMedId>>",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => {\n  pw.expect(pw.response.status).toBe(200);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "John shows it after the delete (404)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/medications/<<showMedId>>",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 404\", () => {\n  pw.expect(pw.response.status).toBe(404);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": []
+    },
+    {
+      "v": 2,
+      "name": "6. My medications (paginated, seeded demo patient)",
+      "folders": [],
+      "requests": [
+        {
+          "v": "6",
+          "name": "Page 1 with perPage=5",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/me/medications?page=1&perPage=5",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<demoPatientToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => {\n  pw.expect(pw.response.status).toBe(200);\n});\npw.test(\"data has 5 items\", () => {\n  pw.expect(pw.response.body.data).toHaveLength(5);\n});\npw.test(\"meta.total is 12\", () => {\n  pw.expect(pw.response.body.meta.total).toBe(12);\n});\npw.test(\"meta.lastPage is 3\", () => {\n  pw.expect(pw.response.body.meta.lastPage).toBe(3);\n});\npw.test(\"meta.perPage is 5\", () => {\n  pw.expect(pw.response.body.meta.perPage).toBe(5);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Page 3 with perPage=5 has the last 2",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/me/medications?page=3&perPage=5",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<demoPatientToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => {\n  pw.expect(pw.response.status).toBe(200);\n});\npw.test(\"data has 2 items\", () => {\n  pw.expect(pw.response.body.data).toHaveLength(2);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Past the last page is empty",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/me/medications?page=4&perPage=5",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<demoPatientToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => {\n  pw.expect(pw.response.status).toBe(200);\n});\npw.test(\"data has 0 items\", () => {\n  pw.expect(pw.response.body.data).toHaveLength(0);\n});\npw.test(\"meta.total is 12\", () => {\n  pw.expect(pw.response.body.meta.total).toBe(12);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Defaults (page 1, perPage 10)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/me/medications",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<demoPatientToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => {\n  pw.expect(pw.response.status).toBe(200);\n});\npw.test(\"data has 10 items\", () => {\n  pw.expect(pw.response.body.data).toHaveLength(10);\n});\npw.test(\"meta.perPage is 10\", () => {\n  pw.expect(pw.response.body.meta.perPage).toBe(10);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "perPage=abc (422)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/me/medications?perPage=abc",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<demoPatientToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 422\", () => {\n  pw.expect(pw.response.status).toBe(422);\n});\npw.test(\"errorCode is \\\"validation_failed\\\"\", () => {\n  pw.expect(pw.response.body.errorCode).toBe(\"validation_failed\");\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "perPage over 100 (422)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/me/medications?perPage=101",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<demoPatientToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 422\", () => {\n  pw.expect(pw.response.status).toBe(422);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Huge page number (422)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/me/medications?page=99999999999999999999",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<demoPatientToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 422\", () => {\n  pw.expect(pw.response.status).toBe(422);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "List without a token (401)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/me/medications",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 401\", () => {\n  pw.expect(pw.response.status).toBe(401);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": []
+    },
+    {
+      "v": 2,
+      "name": "7. Roles",
+      "folders": [],
+      "requests": [
+        {
+          "v": "6",
+          "name": "Demo admin lists every user (200)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/users",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<demoAdminToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => {\n  pw.expect(pw.response.status).toBe(200);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "John (patient) lists users (403)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/users",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<johnToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 403\", () => {\n  pw.expect(pw.response.status).toBe(403);\n});\npw.test(\"errorCode is \\\"forbidden\\\"\", () => {\n  pw.expect(pw.response.body.errorCode).toBe(\"forbidden\");\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "List users without a token (401)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/users",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 401\", () => {\n  pw.expect(pw.response.status).toBe(401);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Demo admin views John (200)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/users/<<johnId>>",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<demoAdminToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => {\n  pw.expect(pw.response.status).toBe(200);\n});\npw.test(\"data.id is the saved johnId\", () => {\n  pw.expect(String(pw.response.body.data.id)).toBe(pw.env.get(\"johnId\"));\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Demo patient views John (404)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/users/<<johnId>>",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<demoPatientToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 404\", () => {\n  pw.expect(pw.response.status).toBe(404);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Demo admin lists medications (403)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/me/medications",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<demoAdminToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 403\", () => {\n  pw.expect(pw.response.status).toBe(403);\n});\npw.test(\"errorCode is \\\"forbidden\\\"\", () => {\n  pw.expect(pw.response.body.errorCode).toBe(\"forbidden\");\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Demo admin creates a medication (403)",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/medications",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<demoAdminToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 403\", () => {\n  pw.expect(pw.response.status).toBe(403);\n});",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"name\": \"Admin test\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\"\n}"
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Demo admin searches drugs (403)",
+          "method": "GET",
+          "endpoint": "<<baseUrl>>/drugs/search?name=ibuprofen",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "bearer",
+            "authActive": true,
+            "token": "<<demoAdminToken>>"
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 403\", () => {\n  pw.expect(pw.response.status).toBe(403);\n});",
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": []
+        },
+        {
+          "v": "6",
+          "name": "Sign up sending a role (422)",
+          "method": "POST",
+          "endpoint": "<<baseUrl>>/users",
+          "params": [],
+          "headers": [],
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 422\", () => {\n  pw.expect(pw.response.status).toBe(422);\n});\npw.test(\"errorCode is \\\"validation_failed\\\"\", () => {\n  pw.expect(pw.response.body.errorCode).toBe(\"validation_failed\");\n});",
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"name\": \"Role Test\",\n  \"email\": \"role.test@example.com\",\n  \"password\": \"<<password>>\",\n  \"role\": \"admin\"\n}"
+          },
+          "requestVariables": []
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": []
+    }
+  ],
+  "requests": [],
+  "auth": {
+    "authType": "none",
+    "authActive": true
+  },
+  "headers": []
+}

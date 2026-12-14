@@ -7,6 +7,7 @@ import {
   UpdateDateColumn,
   DeleteDateColumn,
 } from 'typeorm';
+import { Role } from '@common/domains/users/domain/role.enum';
 
 @Entity('users')
 export class User extends BaseEntity {
@@ -21,6 +22,9 @@ export class User extends BaseEntity {
 
   @Column()
   password: string;
+
+  @Column({ type: 'varchar', default: Role.Patient })
+  role: Role;
 
   @CreateDateColumn()
   created_at: Date;
