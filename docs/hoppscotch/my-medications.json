@@ -63,7 +63,7 @@
             "authActive": true
           },
           "preRequestScript": "",
-          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\nif (pw.response.body?.data.accessToken !== undefined) pw.env.set(\"johnToken\", String(pw.response.body.data.accessToken));",
+          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\npw.env.set(\"johnToken\", String(pw.response.body?.data?.accessToken ?? \"\"));",
           "body": {
             "contentType": "application/json",
             "body": "{\n  \"email\": \"<<johnEmail>>\",\n  \"password\": \"<<password>>\"\n}"
@@ -84,7 +84,7 @@
             "authActive": true
           },
           "preRequestScript": "",
-          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\nif (pw.response.body?.data.accessToken !== undefined) pw.env.set(\"janeToken\", String(pw.response.body.data.accessToken));",
+          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\npw.env.set(\"janeToken\", String(pw.response.body?.data?.accessToken ?? \"\"));",
           "body": {
             "contentType": "application/json",
             "body": "{\n  \"email\": \"<<janeEmail>>\",\n  \"password\": \"<<password>>\"\n}"
@@ -105,7 +105,7 @@
             "authActive": true
           },
           "preRequestScript": "",
-          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\nif (pw.response.body?.data.accessToken !== undefined) pw.env.set(\"demoPatientToken\", String(pw.response.body.data.accessToken));",
+          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\npw.env.set(\"demoPatientToken\", String(pw.response.body?.data?.accessToken ?? \"\"));",
           "body": {
             "contentType": "application/json",
             "body": "{\n  \"email\": \"<<demoPatientEmail>>\",\n  \"password\": \"<<password>>\"\n}"
@@ -126,7 +126,7 @@
             "authActive": true
           },
           "preRequestScript": "",
-          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\nif (pw.response.body?.data.accessToken !== undefined) pw.env.set(\"demoAdminToken\", String(pw.response.body.data.accessToken));",
+          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\npw.env.set(\"demoAdminToken\", String(pw.response.body?.data?.accessToken ?? \"\"));",
           "body": {
             "contentType": "application/json",
             "body": "{\n  \"email\": \"<<demoAdminEmail>>\",\n  \"password\": \"<<password>>\"\n}"
@@ -137,7 +137,7 @@
         },
         {
           "v": "17",
-          "name": "Save John's id (used by 7. Roles)",
+          "name": "Get John's id",
           "method": "GET",
           "endpoint": "<<baseUrl>>/auth/me",
           "params": [],
@@ -148,7 +148,7 @@
             "token": "<<johnToken>>"
           },
           "preRequestScript": "",
-          "testScript": "pw.test(\"Status is 200\", () => {\n  pw.expect(pw.response.status).toBe(200);\n});\nif (pw.response.body?.data.id !== undefined) pw.env.set(\"johnId\", String(pw.response.body.data.id));",
+          "testScript": "pw.test(\"Status is 200\", () => {\n  pw.expect(pw.response.status).toBe(200);\n});\npw.env.set(\"johnId\", String(pw.response.body?.data?.id ?? \"\"));",
           "body": {
             "contentType": null,
             "body": null
@@ -207,7 +207,7 @@
             "token": "<<johnToken>>"
           },
           "preRequestScript": "pw.env.set(\"runId\", String(Date.now()));",
-          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\npw.test(\"data.ends_on is null\", () => {\n  pw.expect(pw.response.body.data.ends_on).toBe(null);\n});\npw.test(\"data hides user_id\", () => {\n  pw.expect(Object.keys(pw.response.body.data).includes(\"user_id\")).toBe(false);\n});\npw.test(\"data hides deleted_at\", () => {\n  pw.expect(Object.keys(pw.response.body.data).includes(\"deleted_at\")).toBe(false);\n});\nif (pw.response.body?.data.name !== undefined) pw.env.set(\"medName\", String(pw.response.body.data.name));\nif (pw.response.body?.data.name.toUpperCase() !== undefined) pw.env.set(\"medNameUpper\", String(pw.response.body.data.name.toUpperCase()));",
+          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\npw.test(\"data.ends_on is null\", () => {\n  pw.expect(pw.response.body.data.ends_on).toBe(null);\n});\npw.test(\"data hides user_id\", () => {\n  pw.expect(Object.keys(pw.response.body.data).includes(\"user_id\")).toBe(false);\n});\npw.test(\"data hides deleted_at\", () => {\n  pw.expect(Object.keys(pw.response.body.data).includes(\"deleted_at\")).toBe(false);\n});\npw.env.set(\"medName\", String(pw.response.body?.data?.name ?? \"\"));\npw.env.set(\"medNameUpper\", String(pw.response.body?.data?.name?.toUpperCase() ?? \"\"));",
           "body": {
             "contentType": "application/json",
             "body": "{\n  \"name\": \"Ibuprofen <<runId>>\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\",\n  \"rxcui\": \"5640\"\n}"
@@ -568,7 +568,7 @@
             "token": "<<johnToken>>"
           },
           "preRequestScript": "pw.env.set(\"runId\", String(Date.now()));\npw.env.set(\"reminderCreatedAt\", new Date().toISOString());",
-          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\nif (pw.response.body?.data.name !== undefined) pw.env.set(\"reminderMedName\", String(pw.response.body.data.name));",
+          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\npw.env.set(\"reminderMedName\", String(pw.response.body?.data?.name ?? \"\"));",
           "body": {
             "contentType": "application/json",
             "body": "{\n  \"name\": \"Reminder test <<runId>>\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\"\n}"
@@ -627,7 +627,7 @@
             "token": "<<johnToken>>"
           },
           "preRequestScript": "pw.env.set(\"runId\", String(Date.now()));",
-          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\nif (pw.response.body?.data.id !== undefined) pw.env.set(\"showMedId\", String(pw.response.body.data.id));",
+          "testScript": "pw.test(\"Status is 201\", () => {\n  pw.expect(pw.response.status).toBe(201);\n});\npw.env.set(\"showMedId\", String(pw.response.body?.data?.id ?? \"\"));",
           "body": {
             "contentType": "application/json",
             "body": "{\n  \"name\": \"Show test <<runId>>\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\"\n}"
@@ -807,7 +807,7 @@
         },
         {
           "v": "17",
-          "name": "Last page has 2",
+          "name": "Page 3 with perPage=5 has the last 2",
           "method": "GET",
           "endpoint": "<<baseUrl>>/me/medications?page=3&perPage=5",
           "params": [],
