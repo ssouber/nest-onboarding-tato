@@ -1,16 +1,14 @@
 {
-  "v": 12,
+  "v": 2,
   "name": "My Medications",
-  "description": "Scenarios of the My Medications API. Import my-medications.environment.json too and select it. Edit only baseUrl, mailpitUrl, password and the emails; the requests fill in the rest. Run 1. Setup first, then any folder top to bottom.",
   "folders": [
     {
-      "v": 12,
-      "name": "1. Setup",
-      "description": "Run first. Needs `pnpm migration:up` and `pnpm command seed:medications`. Signs up John and Jane (201, or 409 when they already exist), logs in the four users and saves their tokens and John's id.",
+      "v": 2,
+      "name": "1. Setup (run first)",
       "folders": [],
       "requests": [
         {
-          "v": "17",
+          "v": "6",
           "name": "Sign up John",
           "method": "POST",
           "endpoint": "<<baseUrl>>/users",
@@ -26,12 +24,10 @@
             "contentType": "application/json",
             "body": "{\n  \"name\": \"John Doe\",\n  \"email\": \"<<johnEmail>>\",\n  \"password\": \"<<password>>\"\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Sign up Jane",
           "method": "POST",
           "endpoint": "<<baseUrl>>/users",
@@ -47,12 +43,10 @@
             "contentType": "application/json",
             "body": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"<<janeEmail>>\",\n  \"password\": \"<<password>>\"\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Log in as John",
           "method": "POST",
           "endpoint": "<<baseUrl>>/auth/login",
@@ -68,12 +62,10 @@
             "contentType": "application/json",
             "body": "{\n  \"email\": \"<<johnEmail>>\",\n  \"password\": \"<<password>>\"\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Log in as Jane",
           "method": "POST",
           "endpoint": "<<baseUrl>>/auth/login",
@@ -89,12 +81,10 @@
             "contentType": "application/json",
             "body": "{\n  \"email\": \"<<janeEmail>>\",\n  \"password\": \"<<password>>\"\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Log in as the demo patient",
           "method": "POST",
           "endpoint": "<<baseUrl>>/auth/login",
@@ -110,12 +100,10 @@
             "contentType": "application/json",
             "body": "{\n  \"email\": \"<<demoPatientEmail>>\",\n  \"password\": \"<<password>>\"\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Log in as the demo admin",
           "method": "POST",
           "endpoint": "<<baseUrl>>/auth/login",
@@ -131,12 +119,10 @@
             "contentType": "application/json",
             "body": "{\n  \"email\": \"<<demoAdminEmail>>\",\n  \"password\": \"<<password>>\"\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Get John's id",
           "method": "GET",
           "endpoint": "<<baseUrl>>/auth/me",
@@ -153,28 +139,22 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         }
       ],
       "auth": {
         "authType": "inherit",
         "authActive": true
       },
-      "headers": [],
-      "variables": [],
-      "preRequestScript": "",
-      "testScript": ""
+      "headers": []
     },
     {
-      "v": 12,
+      "v": 2,
       "name": "2. Create a medication",
-      "description": "POST /api/medications as John: validation and the rule of one active medication per name. Needs 1. Setup. Run the requests top to bottom.",
       "folders": [],
       "requests": [
         {
-          "v": "17",
+          "v": "6",
           "name": "Create without a token (401)",
           "method": "POST",
           "endpoint": "<<baseUrl>>/medications",
@@ -190,12 +170,10 @@
             "contentType": "application/json",
             "body": "{\n  \"name\": \"Ibuprofen\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\"\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Active medication (201)",
           "method": "POST",
           "endpoint": "<<baseUrl>>/medications",
@@ -212,12 +190,10 @@
             "contentType": "application/json",
             "body": "{\n  \"name\": \"Ibuprofen <<runId>>\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\",\n  \"rxcui\": \"5640\"\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Same name in uppercase (422)",
           "method": "POST",
           "endpoint": "<<baseUrl>>/medications",
@@ -234,12 +210,10 @@
             "contentType": "application/json",
             "body": "{\n  \"name\": \"<<medNameUpper>>\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\"\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Same name with extra spaces (422)",
           "method": "POST",
           "endpoint": "<<baseUrl>>/medications",
@@ -256,12 +230,10 @@
             "contentType": "application/json",
             "body": "{\n  \"name\": \"  <<medName>> \",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\"\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Trims text and turns an empty rxcui into null (201)",
           "method": "POST",
           "endpoint": "<<baseUrl>>/medications",
@@ -278,12 +250,10 @@
             "contentType": "application/json",
             "body": "{\n  \"name\": \" Paracetamol <<runId>> \",\n  \"dosage\": \" 500 mg \",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\",\n  \"rxcui\": \"\"\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Ended medication with the same name (201)",
           "method": "POST",
           "endpoint": "<<baseUrl>>/medications",
@@ -300,12 +270,10 @@
             "contentType": "application/json",
             "body": "{\n  \"name\": \"<<medName>>\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-01-01\",\n  \"ends_on\": \"2026-01-15\"\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "ends_on before starts_on (422)",
           "method": "POST",
           "endpoint": "<<baseUrl>>/medications",
@@ -322,12 +290,10 @@
             "contentType": "application/json",
             "body": "{\n  \"name\": \"Amoxicillin\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\",\n  \"ends_on\": \"2026-12-01\"\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Invalid fields and an unknown one (422)",
           "method": "POST",
           "endpoint": "<<baseUrl>>/medications",
@@ -344,12 +310,10 @@
             "contentType": "application/json",
             "body": "{\n  \"name\": \"A\",\n  \"dosage\": \"\",\n  \"frequency_hours\": 30,\n  \"starts_on\": \"2026-02-30\",\n  \"extra\": 1\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Date with a time (422)",
           "method": "POST",
           "endpoint": "<<baseUrl>>/medications",
@@ -366,12 +330,10 @@
             "contentType": "application/json",
             "body": "{\n  \"name\": \"Amoxicillin\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10T10:00:00Z\"\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Demo patient: the seeded active Metformin blocks a duplicate (422)",
           "method": "POST",
           "endpoint": "<<baseUrl>>/medications",
@@ -388,28 +350,22 @@
             "contentType": "application/json",
             "body": "{\n  \"name\": \"metformin\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\"\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         }
       ],
       "auth": {
         "authType": "inherit",
         "authActive": true
       },
-      "headers": [],
-      "variables": [],
-      "preRequestScript": "",
-      "testScript": ""
+      "headers": []
     },
     {
-      "v": 12,
+      "v": 2,
       "name": "3. Search drugs (RxNorm)",
-      "description": "GET /api/drugs/search calls the public RxNorm API, so the results can change over time and the first call after a restart can be slow. Needs 1. Setup.",
       "folders": [],
       "requests": [
         {
-          "v": "17",
+          "v": "6",
           "name": "Search without a token (401)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/drugs/search?name=ibuprofen",
@@ -425,12 +381,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Ibuprofen (200, up to 5 results)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/drugs/search?name=ibuprofen",
@@ -447,12 +401,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "A typo still finds it (amoxicilin)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/drugs/search?name=amoxicilin",
@@ -469,12 +421,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "No matches (empty list)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/drugs/search?name=zzzqqq",
@@ -491,12 +441,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Too short (422)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/drugs/search?name=ib",
@@ -513,12 +461,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Missing name (422)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/drugs/search",
@@ -535,28 +481,22 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         }
       ],
       "auth": {
         "authType": "inherit",
         "authActive": true
       },
-      "headers": [],
-      "variables": [],
-      "preRequestScript": "",
-      "testScript": ""
+      "headers": []
     },
     {
-      "v": 12,
-      "name": "4. Reminder email (Mailpit)",
-      "description": "Creating a medication queues a reminder email. Needs the queue-worker running and 1. Setup. If Mailpit's dashboard is not on port 8025 (FORWARD_MAILPIT_DASHBOARD_PORT), change mailpitUrl. Wait a few seconds between the two requests.",
+      "v": 2,
+      "name": "4. Reminder email (Mailpit, needs the queue-worker)",
       "folders": [],
       "requests": [
         {
-          "v": "17",
+          "v": "6",
           "name": "Create a medication (queues the email)",
           "method": "POST",
           "endpoint": "<<baseUrl>>/medications",
@@ -573,13 +513,11 @@
             "contentType": "application/json",
             "body": "{\n  \"name\": \"Reminder test <<runId>>\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\"\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
-          "name": "Newest email in Mailpit is the reminder",
+          "v": "6",
+          "name": "Newest email in Mailpit is the reminder (wait a few seconds)",
           "method": "GET",
           "endpoint": "<<mailpitUrl>>/api/v1/messages?limit=1",
           "params": [],
@@ -594,28 +532,22 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": "Run it a few seconds after the create. It fails if the newest email is older than the create, for example when the queue-worker is down."
+          "requestVariables": []
         }
       ],
       "auth": {
         "authType": "inherit",
         "authActive": true
       },
-      "headers": [],
-      "variables": [],
-      "preRequestScript": "",
-      "testScript": ""
+      "headers": []
     },
     {
-      "v": 12,
+      "v": 2,
       "name": "5. Show and delete",
-      "description": "GET and DELETE /api/medications/:id. Only the owner (John) sees or deletes it; Jane gets 404. Needs 1. Setup. Run the requests top to bottom.",
       "folders": [],
       "requests": [
         {
-          "v": "17",
+          "v": "6",
           "name": "Create a medication to show and delete",
           "method": "POST",
           "endpoint": "<<baseUrl>>/medications",
@@ -632,12 +564,10 @@
             "contentType": "application/json",
             "body": "{\n  \"name\": \"Show test <<runId>>\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\"\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "John shows his medication (200)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/medications/<<showMedId>>",
@@ -654,12 +584,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Jane shows John's medication (404)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/medications/<<showMedId>>",
@@ -676,12 +604,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Jane deletes John's medication (404)",
           "method": "DELETE",
           "endpoint": "<<baseUrl>>/medications/<<showMedId>>",
@@ -698,12 +624,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Show without a token (401)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/medications/<<showMedId>>",
@@ -719,12 +643,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "John deletes his medication (200)",
           "method": "DELETE",
           "endpoint": "<<baseUrl>>/medications/<<showMedId>>",
@@ -741,12 +663,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "John shows it after the delete (404)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/medications/<<showMedId>>",
@@ -763,28 +683,22 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         }
       ],
       "auth": {
         "authType": "inherit",
         "authActive": true
       },
-      "headers": [],
-      "variables": [],
-      "preRequestScript": "",
-      "testScript": ""
+      "headers": []
     },
     {
-      "v": 12,
-      "name": "6. My medications (paginated)",
-      "description": "GET /api/me/medications as the demo patient. Expects exactly the 12 medications the seed creates, so do not create or delete medications as the demo patient. Needs `pnpm command seed:medications`. Needs 1. Setup.",
+      "v": 2,
+      "name": "6. My medications (paginated, seeded demo patient)",
       "folders": [],
       "requests": [
         {
-          "v": "17",
+          "v": "6",
           "name": "Page 1 with perPage=5",
           "method": "GET",
           "endpoint": "<<baseUrl>>/me/medications?page=1&perPage=5",
@@ -801,12 +715,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Page 3 with perPage=5 has the last 2",
           "method": "GET",
           "endpoint": "<<baseUrl>>/me/medications?page=3&perPage=5",
@@ -823,12 +735,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Past the last page is empty",
           "method": "GET",
           "endpoint": "<<baseUrl>>/me/medications?page=4&perPage=5",
@@ -845,12 +755,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Defaults (page 1, perPage 10)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/me/medications",
@@ -867,12 +775,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "perPage=abc (422)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/me/medications?perPage=abc",
@@ -889,12 +795,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "perPage over 100 (422)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/me/medications?perPage=101",
@@ -911,12 +815,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Huge page number (422)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/me/medications?page=99999999999999999999",
@@ -933,12 +835,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "List without a token (401)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/me/medications",
@@ -954,28 +854,22 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         }
       ],
       "auth": {
         "authType": "inherit",
         "authActive": true
       },
-      "headers": [],
-      "variables": [],
-      "preRequestScript": "",
-      "testScript": ""
+      "headers": []
     },
     {
-      "v": 12,
+      "v": 2,
       "name": "7. Roles",
-      "description": "Patients (John, the demo patient) use medications and drug search; the demo admin lists and views every user. The request name says who calls. Needs `pnpm command seed:medications`. Needs 1. Setup.",
       "folders": [],
       "requests": [
         {
-          "v": "17",
+          "v": "6",
           "name": "Demo admin lists every user (200)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/users",
@@ -992,12 +886,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "John (patient) lists users (403)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/users",
@@ -1014,12 +906,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "List users without a token (401)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/users",
@@ -1035,12 +925,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Demo admin views John (200)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/users/<<johnId>>",
@@ -1057,12 +945,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Demo patient views John (404)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/users/<<johnId>>",
@@ -1079,12 +965,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Demo admin lists medications (403)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/me/medications",
@@ -1101,12 +985,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Demo admin creates a medication (403)",
           "method": "POST",
           "endpoint": "<<baseUrl>>/medications",
@@ -1123,12 +1005,10 @@
             "contentType": "application/json",
             "body": "{\n  \"name\": \"Admin test\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\"\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Demo admin searches drugs (403)",
           "method": "GET",
           "endpoint": "<<baseUrl>>/drugs/search?name=ibuprofen",
@@ -1145,12 +1025,10 @@
             "contentType": null,
             "body": null
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         },
         {
-          "v": "17",
+          "v": "6",
           "name": "Sign up sending a role (422)",
           "method": "POST",
           "endpoint": "<<baseUrl>>/users",
@@ -1166,19 +1044,14 @@
             "contentType": "application/json",
             "body": "{\n  \"name\": \"Role Test\",\n  \"email\": \"role.test@example.com\",\n  \"password\": \"<<password>>\",\n  \"role\": \"admin\"\n}"
           },
-          "requestVariables": [],
-          "responses": {},
-          "description": null
+          "requestVariables": []
         }
       ],
       "auth": {
         "authType": "inherit",
         "authActive": true
       },
-      "headers": [],
-      "variables": [],
-      "preRequestScript": "",
-      "testScript": ""
+      "headers": []
     }
   ],
   "requests": [],
@@ -1186,8 +1059,5 @@
     "authType": "none",
     "authActive": true
   },
-  "headers": [],
-  "variables": [],
-  "preRequestScript": "",
-  "testScript": ""
+  "headers": []
 }
