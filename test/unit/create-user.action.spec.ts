@@ -3,8 +3,6 @@ import { ConfigModule } from '@nestjs/config';
 import { CreateUserAction } from '@common/domains/users/actions/create-user.action';
 import { CreateUserDto } from '@common/domains/users/dto/request/create-user.dto';
 import { User } from '@common/domains/users/domain/user.entity';
-import { JobDispatcher } from '@/apps/queue-worker/queue/dispatcher/job-dispatcher.service';
-import { JobsModule } from '@/common/jobs/jobs.module';
 import { appConfig } from '@config/app.config';
 
 jest.mock('@common/domains/users/domain/user.entity');
@@ -16,18 +14,14 @@ describe('CreateUserAction', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [CreateUserAction, JobDispatcher],
-      imports: [ConfigModule.forRoot({ load: [appConfig] }), JobsModule],
+      providers: [CreateUserAction],
+      imports: [ConfigModule.forRoot({ load: [appConfig] })],
     }).compile();
 
     action = module.get<CreateUserAction>(CreateUserAction);
 
     mockUser = new User() as jest.Mocked<User>;
     (User as unknown as jest.Mock).mockImplementation(() => mockUser);
-
-    jest.spyOn(JobDispatcher.prototype, 'dispatch').mockImplementation(() => {
-      return null;
-    });
   });
 
   afterEach(() => {

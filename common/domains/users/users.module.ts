@@ -5,17 +5,23 @@ import { CreateUserAction } from './actions/create-user.action';
 import { GetUserAction } from './actions/get-user.action';
 import { UpdateUserAction } from './actions/update-user.action';
 import { ListUserAction } from './actions/list-user.action';
-import { DispatcherModule } from '@/apps/queue-worker/queue/dispatcher/dispatcher.module';
-import { JobsModule } from '@/common/jobs/jobs.module';
+import { ShowUserAction } from './actions/show-user.action';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([User]), DispatcherModule, JobsModule],
+  imports: [TypeOrmModule.forFeature([User])],
   providers: [
     CreateUserAction,
     GetUserAction,
     UpdateUserAction,
     ListUserAction,
+    ShowUserAction,
   ],
-  exports: [CreateUserAction, GetUserAction, UpdateUserAction, ListUserAction],
+  exports: [
+    CreateUserAction,
+    GetUserAction,
+    UpdateUserAction,
+    ListUserAction,
+    ShowUserAction,
+  ],
 })
 export class UsersModule {}

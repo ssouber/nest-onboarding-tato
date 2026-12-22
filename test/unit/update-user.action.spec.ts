@@ -4,6 +4,7 @@ import { UpdateUserAction } from '@common/domains/users/actions/update-user.acti
 import { User } from '@common/domains/users/domain/user.entity';
 import { UpdateUserDto } from '@common/domains/users/dto/request/update-user.dto';
 import { appConfig } from '@config/app.config';
+import { ModelNotFoundException } from '@common/exceptions/http/model-not-found.exception';
 
 jest.mock('@common/domains/users/domain/user.entity');
 
@@ -42,7 +43,7 @@ describe('UpdateUserAction', () => {
 
     saveSpy = jest.spyOn(mockUser, 'save').mockResolvedValue(mockUser);
 
-    await action.execute(mockUser, updateUserDto);
+    await action.execute(mockUser, mockUser, updateUserDto);
 
     expect(mockUser.password).toMatch(/^\$2[aby]\$\d{2}\$.+/);
     expect(mockUser.password).not.toBe('newpassword123');
@@ -56,7 +57,7 @@ describe('UpdateUserAction', () => {
 
     saveSpy = jest.spyOn(mockUser, 'save').mockResolvedValue(mockUser);
 
-    await action.execute(mockUser, updateUserDto);
+    await action.execute(mockUser, mockUser, updateUserDto);
 
     expect(mockUser.password).toBe('existinghash');
     expect(mockUser.name).toBe('updatedname');
@@ -71,7 +72,7 @@ describe('UpdateUserAction', () => {
 
     saveSpy = jest.spyOn(mockUser, 'save').mockResolvedValue(mockUser);
 
-    const result = await action.execute(mockUser, updateUserDto);
+    const result = await action.execute(mockUser, mockUser, updateUserDto);
 
     expect(result).toMatchObject({
       id: 1,
@@ -79,5 +80,24 @@ describe('UpdateUserAction', () => {
       email: 'newemail@example.com',
     });
     expect(saveSpy).toHaveBeenCalled();
+  });
+
+  it('should throw ModelNotFoundException when updating another user', async () => {
+    const otherUser = Object.assign(new User(), { id: 2 });
+
+    await expect(
+      action.execute(mockUser, otherUser, { name: 'updatedname' }),
+    ).rejects.toThrow(ModelNotFoundException);
+  });
+
+  it('should not save when updating another user', async () => {
+    const otherUser = Object.assign(new User(), { id: 2 });
+    saveSpy = jest.spyOn(otherUser, 'save').mockResolvedValue(otherUser);
+
+    await action
+      .execute(mockUser, otherUser, { name: 'updatedname' })
+      .catch(() => undefined);
+
+    expect(saveSpy).not.toHaveBeenCalled();
   });
 });

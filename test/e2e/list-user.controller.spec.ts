@@ -3,10 +3,12 @@ import { ListUserController } from '@api/modules/users/controllers/list-user.con
 import { ListUserAction } from '@/common/domains/users/actions/list-user.action';
 import { User } from '@common/domains/users/domain/user.entity';
 import { UserResponseDto } from '@common/domains/users/dto/response/user-response.dto';
+import { AuthenticatedRequest } from '@api/auth/types/authenticated-request.types';
 
 describe('ListUserController', () => {
   let controller: ListUserController;
   let listUserAction: jest.Mocked<ListUserAction>;
+  let req: AuthenticatedRequest;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
@@ -23,6 +25,14 @@ describe('ListUserController', () => {
 
     controller = module.get<ListUserController>(ListUserController);
     listUserAction = module.get(ListUserAction);
+
+    req = {
+      user: Object.assign(new User(), {
+        id: 1,
+        name: 'John Doe',
+        email: 'john.doe@example.com',
+      }),
+    } as AuthenticatedRequest;
   });
 
   afterEach(() => {
@@ -58,7 +68,7 @@ describe('ListUserController', () => {
       .spyOn(listUserAction, 'execute')
       .mockResolvedValue(mockUsers);
 
-    const result = await controller.handle();
+    const result = await controller.handle(req);
 
     expect(executeSpy).toHaveBeenCalled();
     expect(result).toHaveLength(2);
@@ -72,10 +82,20 @@ describe('ListUserController', () => {
       .spyOn(listUserAction, 'execute')
       .mockResolvedValue([]);
 
-    const result = await controller.handle();
+    const result = await controller.handle(req);
 
     expect(executeSpy).toHaveBeenCalled();
     expect(result).toEqual([]);
     expect(result).toHaveLength(0);
+  });
+
+  it('should list users for the authenticated user', async () => {
+    const executeSpy = jest
+      .spyOn(listUserAction, 'execute')
+      .mockResolvedValue([req.user]);
+
+    await controller.handle(req);
+
+    expect(executeSpy).toHaveBeenCalledWith(req.user);
   });
 });

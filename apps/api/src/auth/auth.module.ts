@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { LocalStrategy } from './strategies/local/local.strategy';
 import { UsersModule } from '@api/modules/users/users.module';
+import { UsersModule as UsersDomainModule } from '@common/domains/users/users.module';
 import { PassportModule } from '@nestjs/passport';
 import { JwtModule, JwtModuleOptions } from '@nestjs/jwt';
 import { LoginController } from '@api/modules/auth/controllers/login.controller';
@@ -15,6 +16,7 @@ import { ENVIRONMENTS } from '@/config/env.validation';
 @Module({
   imports: [
     UsersModule,
+    UsersDomainModule,
     PassportModule,
     JwtModule.registerAsync({
       global: true,
