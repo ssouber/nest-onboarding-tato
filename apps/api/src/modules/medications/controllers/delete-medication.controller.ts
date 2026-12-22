@@ -1,4 +1,11 @@
-import { Controller, Delete, Request, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Delete,
+  HttpCode,
+  HttpStatus,
+  Request,
+  UseGuards,
+} from '@nestjs/common';
 import { Medication } from '@common/domains/medications/domain/medication.entity';
 import { DeleteMedicationAction } from '@common/domains/medications/actions/delete-medication.action';
 import { BindModel } from '@api/decorators/bind-model.decorator';
@@ -17,6 +24,7 @@ export class DeleteMedicationController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.Patient)
   @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
   async handle(
     @Request() req: AuthenticatedRequest,
     @BindModel(Medication) medication: Medication,

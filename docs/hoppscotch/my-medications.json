@@ -647,7 +647,7 @@
         },
         {
           "v": "6",
-          "name": "John deletes his medication (200)",
+          "name": "John deletes his medication (204)",
           "method": "DELETE",
           "endpoint": "<<baseUrl>>/medications/<<showMedId>>",
           "params": [],
@@ -658,7 +658,7 @@
             "token": "<<johnToken>>"
           },
           "preRequestScript": "",
-          "testScript": "pw.test(\"Status is 200\", () => {\n  pw.expect(pw.response.status).toBe(200);\n});",
+          "testScript": "pw.test(\"Status is 204\", () => {\n  pw.expect(pw.response.status).toBe(204);\n});",
           "body": {
             "contentType": null,
             "body": null
