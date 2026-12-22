@@ -1,0 +1,115 @@
+{
+  "v": 2,
+  "id": "my-medications-local",
+  "name": "My Medications - Local",
+  "variables": [
+    {
+      "key": "baseUrl",
+      "initialValue": "http://localhost:3000/api",
+      "currentValue": "http://localhost:3000/api",
+      "secret": false
+    },
+    {
+      "key": "mailpitUrl",
+      "initialValue": "http://localhost:8025",
+      "currentValue": "http://localhost:8025",
+      "secret": false
+    },
+    {
+      "key": "password",
+      "initialValue": "Password123!",
+      "currentValue": "Password123!",
+      "secret": false
+    },
+    {
+      "key": "johnEmail",
+      "initialValue": "john.doe@example.com",
+      "currentValue": "john.doe@example.com",
+      "secret": false
+    },
+    {
+      "key": "janeEmail",
+      "initialValue": "jane.doe@example.com",
+      "currentValue": "jane.doe@example.com",
+      "secret": false
+    },
+    {
+      "key": "demoPatientEmail",
+      "initialValue": "demo.patient@example.com",
+      "currentValue": "demo.patient@example.com",
+      "secret": false
+    },
+    {
+      "key": "demoAdminEmail",
+      "initialValue": "demo.admin@example.com",
+      "currentValue": "demo.admin@example.com",
+      "secret": false
+    },
+    {
+      "key": "johnToken",
+      "initialValue": "",
+      "currentValue": "",
+      "secret": true
+    },
+    {
+      "key": "janeToken",
+      "initialValue": "",
+      "currentValue": "",
+      "secret": true
+    },
+    {
+      "key": "demoPatientToken",
+      "initialValue": "",
+      "currentValue": "",
+      "secret": true
+    },
+    {
+      "key": "demoAdminToken",
+      "initialValue": "",
+      "currentValue": "",
+      "secret": true
+    },
+    {
+      "key": "johnId",
+      "initialValue": "",
+      "currentValue": "",
+      "secret": false
+    },
+    {
+      "key": "runId",
+      "initialValue": "",
+      "currentValue": "",
+      "secret": false
+    },
+    {
+      "key": "medName",
+      "initialValue": "",
+      "currentValue": "",
+      "secret": false
+    },
+    {
+      "key": "medNameUpper",
+      "initialValue": "",
+      "currentValue": "",
+      "secret": false
+    },
+    {
+      "key": "reminderMedName",
+      "initialValue": "",
+      "currentValue": "",
+      "secret": false
+    },
+    {
+      "key": "reminderCreatedAt",
+      "initialValue": "",
+      "currentValue": "",
+      "secret": false
+    },
+    {
+      "key": "showMedId",
+      "initialValue": "",
+      "currentValue": "",
+      "secret": false
+    }
+  ]
+}

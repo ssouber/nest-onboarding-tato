@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { User } from '@common/domains/users/domain/user.entity';
+import { Medication } from '@common/domains/medications/domain/medication.entity';
 import { DataSource } from 'typeorm';
 import { PostgresConnectionOptions } from 'typeorm/driver/postgres/PostgresConnectionOptions';
 
@@ -11,7 +12,7 @@ export const config = {
   username: process.env.DB_USERNAME,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_DATABASE,
-  entities: [User],
+  entities: [User, Medication],
   migrations: [__dirname + '/../migrations/*.{ts,js}'],
   migrationsTableName: 'migrations_typeorm',
 } satisfies PostgresConnectionOptions & TypeOrmModuleOptions;
